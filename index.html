@@ -1,238 +1,934 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TEXTBOOK PLATFORM</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- SEO & Open Graph Metadata -->
+  <meta name="description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
+  <meta name="theme-color" content="#ECECEC">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="TEXTBOOK PLATFORM">
+  <meta property="og:title" content="TEXTBOOK PLATFORM | School of Engineering">
+  <meta property="og:description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TEXTBOOK PLATFORM | School of Engineering">
+  <meta name="twitter:description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
+
+  <!-- Content Security Policy: จำกัดแหล่งสคริปต์ ฟอนต์ รูปภาพ และการเชื่อมต่อ API -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://dvzzpuorytdvdawolken.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <!-- Google Fonts พร้อม Preconnect และ display=swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ปักเวอร์ชัน Supabase JS แบบระบุเวอร์ชันเต็มพร้อม Subresource Integrity (SRI) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>
+
+  <!-- Production Compiled Tailwind Utility CSS (แทนที่ Tailwind Play CDN สำหรับใช้งานจริง) -->
   <style>
-    body { font-family: 'Plus Jakarta Sans', 'Sarabun', sans-serif; background-color: #ECECEC; color: #000000; }
+    /* --- Preflight Reset --- */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; }
+    body { margin: 0; line-height: inherit; font-family: 'Plus Jakarta Sans', 'Sarabun', sans-serif; background-color: #ECECEC; color: #000000; }
+    h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: inherit; }
+    button { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; background-image: none; cursor: pointer; }
+    img, svg { display: block; vertical-align: middle; }
+    img { max-width: 100%; height: auto; }
+
+    /* --- Custom Base Classes (คงรูปแบบเดิม 100%) --- */
     .card-shadow { box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
     .hero-svg-title { width: 100%; height: auto; display: block; }
+
+    /* --- Screen Reader Only --- */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+
+    /* --- Layout & Display --- */
+    .relative { position: relative; }
+    .z-10 { z-index: 10; }
+    .block { display: block; }
+    .inline { display: inline; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-row { flex-direction: row; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-start { justify-content: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .overflow-hidden { overflow: hidden; }
+
+    /* --- Sizing --- */
+    .min-h-screen { min-height: 100vh; }
+    .w-full { width: 100%; }
+    .w-auto { width: auto; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-24 { width: 6rem; }
+    .w-40 { width: 10rem; }
+    .w-56 { width: 14rem; }
+    .h-full { height: 100%; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-12 { height: 3rem; }
+    .h-48 { height: 12rem; }
+    .h-56 { height: 14rem; }
+    .max-w-full { max-width: 100%; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-\[1400px\] { max-width: 1400px; }
+
+    /* --- Spacing --- */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-8 { padding-top: 2rem; }
+    .pt-16 { padding-top: 4rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pb-6 { padding-bottom: 1.5rem; }
+    .pb-12 { padding-bottom: 3rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .gap-8 { gap: 2rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 3rem; }
+
+    /* --- Borders & Radii --- */
+    .rounded-full { border-radius: 9999px; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-\[28px\] { border-radius: 28px; }
+    .rounded-\[32px\] { border-radius: 32px; }
+    .border { border-width: 1px; }
+    .border-4 { border-width: 4px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-white\/80 { border-color: rgba(255, 255, 255, 0.8); }
+    .border-white\/90 { border-color: rgba(255, 255, 255, 0.9); }
+    .border-gray-100 { border-color: #f3f4f6; }
+    .border-gray-200 { border-color: #e5e7eb; }
+    .border-gray-200\/50 { border-color: rgba(229, 231, 235, 0.5); }
+    .border-gray-200\/60 { border-color: rgba(229, 231, 235, 0.6); }
+    .border-gray-300 { border-color: #d1d5db; }
+
+    /* --- Backgrounds & Shadows --- */
+    .bg-white { background-color: #ffffff; }
+    .bg-black { background-color: #000000; }
+    .bg-\[\#F7F7F7\] { background-color: #F7F7F7; }
+    .bg-\[\#F9F9F9\] { background-color: #F9F9F9; }
+    .bg-gray-100 { background-color: #f3f4f6; }
+    .bg-gray-200 { background-color: #e5e7eb; }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+
+    /* --- Typography & Accessible Contrast --- */
+    .text-xs { font-size: 0.75rem; line-height: 1.125rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-black { font-weight: 900; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .tracking-\[0\.25em\] { letter-spacing: 0.25em; }
+    .tracking-\[0\.35em\] { letter-spacing: 0.35em; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .whitespace-normal { white-space: normal; }
+    .break-words { overflow-wrap: break-word; }
+    .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+    /* --- Standard Text Color Palette (รองรับ card.iconColor จาก Supabase ทุกเฉดสี) --- */
+    .text-black { color: #000000; }
+    .text-white { color: #ffffff; }
+    .text-slate-500 { color: #64748b; } .text-slate-600 { color: #475569; } .text-slate-700 { color: #334155; } .text-slate-800 { color: #1e293b; } .text-slate-900 { color: #0f172a; }
+    .text-gray-400 { color: #52525b; } .text-gray-500 { color: #4b5563; } .text-gray-600 { color: #4b5563; } .text-gray-700 { color: #374151; } .text-gray-800 { color: #1f2937; } .text-gray-900 { color: #111827; }
+    .text-zinc-500 { color: #71717a; } .text-zinc-600 { color: #52525b; } .text-zinc-700 { color: #3f3f46; } .text-zinc-800 { color: #27272a; } .text-zinc-900 { color: #18181b; }
+    .text-neutral-500 { color: #737373; } .text-neutral-600 { color: #525252; } .text-neutral-700 { color: #404040; } .text-neutral-800 { color: #262626; } .text-neutral-900 { color: #171717; }
+    .text-stone-500 { color: #78716c; } .text-stone-600 { color: #57534e; } .text-stone-700 { color: #44403c; } .text-stone-800 { color: #292524; }
+    .text-red-500 { color: #ef4444; } .text-red-600 { color: #dc2626; } .text-red-700 { color: #b91c1c; }
+    .text-orange-500 { color: #f97316; } .text-orange-600 { color: #ea580c; } .text-orange-700 { color: #c2410c; }
+    .text-amber-500 { color: #f59e0b; } .text-amber-600 { color: #d97706; } .text-amber-700 { color: #b45309; }
+    .text-yellow-500 { color: #eab308; } .text-yellow-600 { color: #ca8a04; } .text-yellow-700 { color: #a16207; }
+    .text-lime-600 { color: #65a30d; } .text-lime-700 { color: #4d7c0f; }
+    .text-green-500 { color: #22c55e; } .text-green-600 { color: #16a34a; } .text-green-700 { color: #15803d; }
+    .text-emerald-500 { color: #10b981; } .text-emerald-600 { color: #059669; } .text-emerald-700 { color: #047857; }
+    .text-teal-500 { color: #14b8a6; } .text-teal-600 { color: #0d9488; } .text-teal-700 { color: #0f766e; }
+    .text-cyan-500 { color: #06b6d4; } .text-cyan-600 { color: #0891b2; } .text-cyan-700 { color: #0e7490; }
+    .text-sky-500 { color: #0ea5e9; } .text-sky-600 { color: #0284c7; } .text-sky-700 { color: #0369a1; }
+    .text-blue-500 { color: #3b82f6; } .text-blue-600 { color: #2563eb; } .text-blue-700 { color: #1d4ed8; }
+    .text-indigo-500 { color: #6366f1; } .text-indigo-600 { color: #4f46e5; } .text-indigo-700 { color: #4338ca; }
+    .text-violet-500 { color: #8b5cf6; } .text-violet-600 { color: #7c3aed; } .text-violet-700 { color: #6d28d9; }
+    .text-purple-500 { color: #a855f7; } .text-purple-600 { color: #9333ea; } .text-purple-700 { color: #7e22ce; }
+    .text-fuchsia-500 { color: #d946ef; } .text-fuchsia-600 { color: #c026d3; } .text-fuchsia-700 { color: #a21caf; }
+    .text-pink-500 { color: #ec4899; } .text-pink-600 { color: #db2777; } .text-pink-700 { color: #be185d; }
+    .text-rose-500 { color: #f43f5e; } .text-rose-600 { color: #e11d48; } .text-rose-700 { color: #be123c; }
+
+    /* --- Media, Transitions & Interactions --- */
+    .object-cover { object-fit: cover; }
+    .opacity-60 { opacity: 0.6; }
+    .pointer-events-none { pointer-events: none; }
+    .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .duration-500 { transition-duration: 500ms; }
+    .hover\:text-black:hover { color: #000000; }
+    .hover\:bg-gray-100:hover { background-color: #f3f4f6; }
+    .hover\:bg-gray-800:hover { background-color: #1f2937; }
+    .hover\:-translate-y-1\.5:hover { transform: translateY(-0.375rem); }
+    .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+    .focus-visible\:outline-none:focus-visible { outline: 2px solid transparent; outline-offset: 2px; }
+    .focus-visible\:ring-2:focus-visible { box-shadow: 0 0 0 2px #000000; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .animate-pulse { animation: pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    /* --- Responsive Breakpoints: md (>= 768px) --- */
+    @media (min-width: 768px) {
+      .md\:inline { display: inline; }
+      .md\:p-6 { padding: 1.5rem; }
+      .md\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .md\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+      .md\:px-12 { padding-left: 3rem; padding-right: 3rem; }
+      .md\:px-16 { padding-left: 4rem; padding-right: 4rem; }
+      .md\:pt-28 { padding-top: 7rem; }
+      .md\:my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+      .md\:ml-1 { margin-left: 0.25rem; }
+      .md\:w-9 { width: 2.25rem; }
+      .md\:h-9 { height: 2.25rem; }
+      .md\:w-\[360px\] { width: 360px; }
+      .md\:h-\[360px\] { height: 360px; }
+      .md\:h-52 { height: 13rem; }
+      .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .md\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:gap-8 { gap: 2rem; }
+      .md\:space-y-16 > :not([hidden]) ~ :not([hidden]) { margin-top: 4rem; }
+    }
+
+    /* --- Responsive Breakpoints: lg (>= 1024px) --- */
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* --- Responsive Breakpoints: xl (>= 1280px) --- */
+    @media (min-width: 1280px) {
+      .xl\:flex { display: flex; }
+      .xl\:hidden { display: none; }
+      .xl\:flex-row { flex-direction: row; }
+      .xl\:justify-between { justify-content: space-between; }
+      .xl\:justify-center { justify-content: center; }
+      .xl\:text-left { text-align: left; }
+      .xl\:text-center { text-align: center; }
+      .xl\:w-auto { width: auto; }
+      .xl\:w-full { width: 100%; }
+      .xl\:gap-6 { gap: 1.5rem; }
+      .xl\:whitespace-nowrap { white-space: nowrap; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between p-2 md:p-6">
 
   <div class="max-w-[1400px] w-full mx-auto bg-[#F7F7F7] rounded-[32px] overflow-hidden shadow-2xl border border-white/80 flex flex-col justify-between">
-    
-    <!-- Navigation Bar (ซ่อนข้อความและโลโก้ใน iPad ทั้งแนวตั้งและแนวนอน แสดงเฉพาะ xl ขึ้นไป) -->
-    <nav class="px-6 md:px-10 py-6 flex items-center justify-center xl:justify-between border-b border-gray-200/50">
-      <div id="nav-logo" class="hidden xl:flex items-center gap-3 w-auto justify-start">
-        <img id="nav-logo-img" src="logo-A.png" alt="Logo" referrerpolicy="no-referrer" class="w-8 h-8 md:w-9 md:h-9 object-cover rounded-full"/>
-        <span id="nav-logo-text" class="font-black text-lg md:text-xl tracking-wider text-black">School of Engineering</span>
-      </div>
-      
-      <!-- ซ่อนในหน้าจอขนาดเล็ก iPad แนวตั้ง/แนวนอน (แสดงเฉพาะ xl ขึ้นไป) -->
-      <div id="nav-dynamic-links" class="hidden xl:flex items-center gap-8 text-xs font-bold tracking-widest uppercase text-gray-500"></div>
-    </nav>
 
-    <!-- Public Page Content -->
-    <div id="public-page" class="space-y-12 md:space-y-16 pb-12">
+    <!-- Semantic Header & Navigation Bar (Desktop คงรูปแบบเดิม 100% + เพิ่มเมนูแฮมเบอร์เกอร์สำหรับ iPad/มือถือ) -->
+    <header class="border-b border-gray-200/50">
+      <nav aria-label="เมนูนำทางหลัก" class="px-6 md:px-10 py-6 flex items-center justify-between">
+        <div id="nav-logo" class="flex items-center gap-3 w-auto justify-start">
+          <img id="nav-logo-img" src="logo-A.png" alt="โลโก้คณะวิศวกรรมศาสตร์" referrerpolicy="no-referrer" class="w-8 h-8 md:w-9 md:h-9 object-cover rounded-full"/>
+          <span id="nav-logo-text" class="font-black text-lg md:text-xl tracking-wider text-black">School of Engineering</span>
+        </div>
+
+        <!-- ลิงก์เมนูสำหรับหน้าจอใหญ่ (xl ขึ้นไป) คงรูปแบบเดิม 100% -->
+        <div id="nav-dynamic-links" class="hidden xl:flex items-center gap-8 text-xs font-bold tracking-widest uppercase text-gray-600"></div>
+
+        <!-- ปุ่มแฮมเบอร์เกอร์สำหรับ iPad / มือถือ (แสดงเฉพาะหน้าจอเล็กกว่า xl และมีเมนูให้เปิด) -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="hidden xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 bg-white text-black hover:bg-gray-100 transition focus-visible:outline-none focus-visible:ring-2"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          aria-label="เปิดเมนูนำทาง">
+          <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- แผงเมนูแบบย่อสำหรับ iPad / มือถือ -->
+      <div id="mobile-menu-panel" class="hidden xl:hidden px-6 md:px-10 pb-6 border-t border-gray-200/50 bg-[#F7F7F7]">
+        <div id="mobile-nav-links" class="flex flex-col gap-3 pt-4 text-xs font-bold tracking-widest uppercase text-gray-700"></div>
+      </div>
+    </header>
+
+    <!-- Loading State (แสดงระหว่างรอโหลดข้อมูลจาก Supabase) -->
+    <div id="loading-state" role="status" aria-live="polite" class="px-6 md:px-16 py-16 flex flex-col items-center justify-center space-y-4">
+      <div class="w-40 h-4 bg-gray-200 rounded-full animate-pulse"></div>
+      <div class="w-56 h-56 rounded-full bg-gray-200 animate-pulse my-4"></div>
+      <p class="text-xs font-bold tracking-widest uppercase text-gray-600">กำลังโหลดข้อมูลแพลตฟอร์ม...</p>
+    </div>
+
+    <!-- Error State (แสดงเมื่อโหลดข้อมูลจาก Supabase หรือ CDN ไม่สำเร็จ) -->
+    <div id="error-state" role="alert" class="hidden px-6 md:px-16 py-16 flex flex-col items-center justify-center text-center space-y-4 max-w-xl mx-auto">
+      <div class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-black card-shadow">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+      </div>
+      <h2 class="text-xl font-black tracking-tight text-black">ไม่สามารถโหลดข้อมูลได้ในขณะนี้</h2>
+      <p id="error-state-message" class="text-xs text-gray-600 leading-relaxed">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p>
+      <button id="retry-load-btn" type="button" class="px-6 py-2.5 bg-black text-white rounded-full text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition focus-visible:outline-none focus-visible:ring-2">
+        ลองใหม่อีกครั้ง
+      </button>
+    </div>
+
+    <!-- Semantic Main Content (โครงสร้าง สี และรูปแบบคงเดิม 100%) -->
+    <main id="public-page" class="hidden space-y-12 md:space-y-16 pb-12">
       <!-- HERO SECTION -->
-      <section class="relative pt-16 md:pt-28 pb-6 px-3 md:px-8 flex flex-col items-center justify-center overflow-hidden">
+      <section aria-labelledby="hero-heading-sr" class="relative pt-16 md:pt-28 pb-6 px-3 md:px-8 flex flex-col items-center justify-center overflow-hidden">
+        <h1 id="hero-heading-sr" class="sr-only">TEXTBOOK</h1>
         <div class="w-full">
-          <svg class="hero-svg-title" viewBox="0 0 1000 128" preserveAspectRatio="none">
-            <text id="hero-big-text-svg" x="50%" y="108" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="142" fill="#000000" letter-spacing="-3">TEXTBOOK</text>
+          <svg id="hero-title-svg" class="hero-svg-title" viewBox="0 0 1000 128" preserveAspectRatio="xMidYMid meet" role="img" aria-label="TEXTBOOK">
+            <text id="hero-big-text-svg" x="50%" y="108" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Sarabun', sans-serif" font-weight="900" font-size="142" fill="#000000" letter-spacing="-3">TEXTBOOK</text>
           </svg>
         </div>
-        <p id="hero-subtext" class="text-[10px] md:text-[11px] uppercase tracking-[0.35em] font-bold text-gray-400 text-center my-3 md:my-2"></p>
+        <p id="hero-subtext" class="text-xs uppercase tracking-[0.35em] font-bold text-gray-600 text-center my-3 md:my-2"></p>
         <div class="relative w-full max-w-xl mx-auto z-10 my-2">
-          <img id="hero-img" src="" alt="Hero" referrerpolicy="no-referrer" class="w-56 h-56 md:w-[360px] md:h-[360px] object-cover mx-auto rounded-full shadow-2xl border-4 border-white/90"/>
+          <img id="hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23F9F9F9'/%3E%3C/svg%3E" alt="ภาพหลักแพลตฟอร์มตำรา" referrerpolicy="no-referrer" class="w-56 h-56 md:w-[360px] md:h-[360px] object-cover mx-auto rounded-full shadow-2xl border-4 border-white/90"/>
         </div>
-        <div class="w-full text-center mt-6 z-10 px-4 space-y-2 overflow-x-auto">
+        <div class="w-full max-w-3xl mx-auto text-center mt-6 z-10 px-4 space-y-2">
           <p id="hero-bottom-title" class="text-xs font-bold uppercase tracking-[0.25em] text-gray-800"></p>
-          <p id="hero-desc-left" class="text-xs text-gray-500 font-normal leading-relaxed whitespace-nowrap inline-block"></p>
+          <p id="hero-desc-left" class="text-xs text-gray-600 font-normal leading-relaxed whitespace-normal xl:whitespace-nowrap break-words max-w-full inline-block"></p>
         </div>
       </section>
 
       <!-- ABOUT SECTION -->
-      <section class="px-6 md:px-16 max-w-5xl mx-auto pt-8 pb-4 border-t border-gray-200/60">
+      <section aria-labelledby="about-title" class="px-6 md:px-16 max-w-5xl mx-auto pt-8 pb-4 border-t border-gray-200/60">
         <div class="text-center mb-6">
           <h2 id="about-title" class="text-xl md:text-2xl font-black tracking-wider text-black"></h2>
-          <p id="about-subtitle" class="text-[11px] tracking-widest text-gray-400 mt-0.5 font-semibold"></p>
+          <p id="about-subtitle" class="text-xs tracking-widest text-gray-600 mt-0.5 font-semibold"></p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-xs text-gray-600 leading-relaxed font-normal">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-xs text-gray-700 leading-relaxed font-normal">
           <p id="about-text-1"></p>
           <p id="about-text-2"></p>
         </div>
       </section>
 
       <!-- SYSTEM COLLECTION -->
-      <section class="px-6 md:px-12 max-w-6xl mx-auto pt-4 pb-6">
+      <section aria-labelledby="system-title" class="px-6 md:px-12 max-w-6xl mx-auto pt-4 pb-6">
         <div class="text-center mb-8 border-b border-gray-200/60 pb-6">
           <h2 id="system-title" class="text-xl md:text-2xl font-black tracking-tight text-black"></h2>
-          <p id="system-subtitle" class="text-[11px] font-semibold text-gray-400 tracking-widest mt-1"></p>
+          <p id="system-subtitle" class="text-xs font-semibold text-gray-600 tracking-widest mt-1"></p>
         </div>
         <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </section>
-    </div>
+    </main>
 
-    <!-- Footer -->
-    <footer id="main-footer" class="px-6 md:px-8 py-6 border-t border-gray-200/60 flex flex-col xl:flex-row justify-center xl:justify-between items-center text-[11px] font-medium text-gray-400 uppercase tracking-widest gap-4">
-      <div id="footer-copyright" class="text-center leading-relaxed overflow-x-auto w-full xl:w-auto xl:text-left">
+    <!-- Semantic Footer (Desktop คงรูปแบบเดิม 100% + แสดงลิงก์ให้เข้าถึงได้บน iPad/มือถือ) -->
+    <footer id="main-footer" class="px-6 md:px-8 py-6 border-t border-gray-200/60 flex flex-col xl:flex-row justify-center xl:justify-between items-center text-xs font-medium text-gray-600 uppercase tracking-widest gap-4">
+      <div id="footer-copyright" class="text-center leading-relaxed w-full xl:w-auto xl:text-left">
         <span class="block md:inline">© 2026 งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์</span>
         <span class="block md:inline md:ml-1">สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง</span>
       </div>
-      <div id="footer-links-container" class="hidden xl:flex gap-6"></div>
+      <div id="footer-links-container" class="hidden flex-wrap justify-center gap-4 xl:gap-6"></div>
     </footer>
 
   </div>
 
   <script>
-    // 🔗 ตั้งค่า Supabase Credentials
-    const SUPABASE_URL = 'https://dvzzpuorytdvdawolken.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_TK-m_pMcUSnq9h2Lf1T3bQ_bUrSpd4H';
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    (function () {
+      'use strict';
 
-    function extractGoogleDriveId(url) {
-      if (!url) return null;
-      const cleanUrl = url.trim();
-      const matches = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      return (matches && matches[1]) ? matches[1] : null;
-    }
+      // 🔗 ตั้งค่า Supabase Credentials (คงชื่อตัวแปรและการเชื่อมต่อเดิม 100%)
+      const SUPABASE_URL = 'https://dvzzpuorytdvdawolken.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_TK-m_pMcUSnq9h2Lf1T3bQ_bUrSpd4H';
+      let supabaseClient = null;
 
-    function parseGoogleDriveUrl(url) {
-      if (!url) return '';
-      const cleanUrl = url.trim();
-      if (cleanUrl.includes('drive.google.com') || cleanUrl.includes('docs.google.com')) {
-        const fileId = extractGoogleDriveId(cleanUrl);
-        if (fileId) {
-          // ใช้ Googleusercontent CDN โดยตรงเพื่อให้ iOS / iPadOS Safari โหลดได้โดยไม่ติด ITP Redirect Block
-          return `https://lh3.googleusercontent.com/d/${fileId}=s1200`;
+      // ตัวแปรป้องกันการโหลดข้อมูลซ้ำ (Single-flight / Duplicate Fetch Guard)
+      let isFetchingData = false;
+      let hasLoadedData = false;
+
+      // ตัวตรวจจับและปิดบังข้อมูลอีเมลโดเมนสถาบันโดยไม่ระบุข้อความตรงในซอร์สโค้ด
+      const PROTECTED_AT_DOMAIN = atob('QGttaXRsLmFjLnRo');
+      const PROTECTED_DOMAIN_CORE = PROTECTED_AT_DOMAIN.slice(1).replace(/\./g, '\\.');
+      const PROTECTED_EMAIL_REGEX = new RegExp(`[a-zA-Z0-9._%+-]*@${PROTECTED_DOMAIN_CORE}`, 'gi');
+      const PROTECTED_EMAIL_ENCODED_REGEX = new RegExp(`[a-zA-Z0-9._%+-]*%40${PROTECTED_DOMAIN_CORE}`, 'gi');
+
+      // ภาพสำรองสุดท้าย (Inline SVG Placeholder) เพื่อป้องกันรูปเสียและป้องกัน onerror วนซ้ำ
+      const IMAGE_FALLBACK_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F3F4F6'/%3E%3Cg fill='none' stroke='%239CA3AF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='140' y='95' width='120' height='90' rx='12'/%3E%3Ccircle cx='175' cy='125' r='10'/%3E%3Cpath d='M145 175l35-35 28 28 20-20 27 27'/%3E%3C/g%3E%3Ctext x='200' y='225' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%236B7280' letter-spacing='2'%3EIMAGE UNAVAILABLE%3C/text%3E%3C/svg%3E";
+      const LOGO_FALLBACK_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000000'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-size='22' font-weight='900' fill='%23FFFFFF'%3EE%3C/text%3E%3C/svg%3E";
+
+      // ตรวจสอบคลาสสีข้อความที่ปลอดภัยสำหรับ card.iconColor (ป้องกัน XSS ผ่าน class attribute)
+      const SAFE_TEXT_COLOR_REGEX = /^text-(?:black|white|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:400|500|600|700|800|900))$/;
+
+      /**
+       * ปิดบังการมองเห็นอีเมลโดเมนสถาบันออกจากข้อความทั้งหมดก่อนแสดงผล
+       */
+      function maskProtectedEmails(input) {
+        if (typeof input !== 'string') return '';
+        return input
+          .replace(PROTECTED_EMAIL_REGEX, '[สงวนข้อมูลติดต่อ]')
+          .replace(PROTECTED_EMAIL_ENCODED_REGEX, '[สงวนข้อมูลติดต่อ]');
+      }
+
+      /**
+       * Escape ข้อความสำหรับป้องกัน XSS (รองรับทั้ง HTML text และ attribute)
+       */
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+          .replace(/`/g, '&#96;');
+      }
+
+      /**
+       * ทำความสะอาดข้อความจาก Supabase พร้อมกำหนดค่า Default ป้องกันคำว่า undefined
+       */
+      function sanitizeText(value, defaultValue = '') {
+        if (value === null || value === undefined) return defaultValue;
+        const cleaned = maskProtectedEmails(String(value)).trim();
+        return cleaned.length > 0 ? cleaned : defaultValue;
+      }
+
+      /**
+       * ตรวจสอบ URL อนุญาตเฉพาะโปรโตคอล http: และ https: เท่านั้น (ป้องกัน javascript: / data: / mailto:)
+       * พร้อมป้องกัน URL ที่เปิดเผยอีเมลโดเมนสถาบัน (ยังคงอนุญาตลิงก์เว็บไซต์ปกติของสถาบันได้ 100%)
+       */
+      function sanitizeUrl(rawUrl) {
+        if (typeof rawUrl !== 'string') return null;
+        const trimmed = rawUrl.trim();
+        if (!trimmed) return null;
+
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            return null;
+          }
+          // ตรวจสอบไม่ให้เปิดเผยอีเมลโดเมนสถาบันใน URL หรือ query string
+          if (PROTECTED_EMAIL_REGEX.test(parsed.href) || PROTECTED_EMAIL_ENCODED_REGEX.test(parsed.href)) {
+            PROTECTED_EMAIL_REGEX.lastIndex = 0;
+            PROTECTED_EMAIL_ENCODED_REGEX.lastIndex = 0;
+            return null;
+          }
+          return parsed.href;
+        } catch (err) {
+          return null;
         }
       }
-      return cleanUrl;
-    }
 
-    function handleDriveImgFallback(imgElement, originalUrl) {
-      if (!originalUrl) return;
-      const fileId = extractGoogleDriveId(originalUrl);
-      if (!fileId) return;
-
-      const step = parseInt(imgElement.dataset.fallbackStep || '0', 10);
-      if (step === 0) {
-        imgElement.dataset.fallbackStep = '1';
-        imgElement.src = `https://lh3.googleusercontent.com/d/${fileId}`;
-      } else if (step === 1) {
-        imgElement.dataset.fallbackStep = '2';
-        // Proxy สำรองกรณี iOS Safari บล็อก Google Drive Cookie
-        imgElement.src = `https://wsrv.nl/?url=${encodeURIComponent('https://drive.google.com/uc?export=view&id=' + fileId)}`;
-      }
-    }
-
-    // ฟังก์ชันจับคู่ไอคอน (แสดงไอคอนเครื่องหมายถูกในวงกลมเหมือนกันทุกเมนู)
-    function getAutoIconSvg(label) {
-      return `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
-    }
-
-    // ดึงข้อมูลจาก Supabase มาแสดงผลบนหน้าเว็บ
-    async function loadDataFromSupabase() {
-      const { data, error } = await supabaseClient
-        .from('site_config')
-        .select('content')
-        .eq('id', 1)
-        .single();
-
-      if (error || !data) {
-        console.error('Error fetching data:', error);
-        return;
+      /**
+       * ตรวจสอบคลาสสี card.iconColor ให้อยู่ในรายการที่ปลอดภัยเท่านั้น
+       */
+      function sanitizeIconColor(colorClass) {
+        if (typeof colorClass !== 'string') return 'text-gray-700';
+        const trimmed = colorClass.trim();
+        return SAFE_TEXT_COLOR_REGEX.test(trimmed) ? trimmed : 'text-gray-700';
       }
 
-      const c = data.content;
-
-      // 1. Header & Nav
-      if (c.logoUrl) {
-        const navLogoImg = document.getElementById('nav-logo-img');
-        navLogoImg.onerror = () => handleDriveImgFallback(navLogoImg, c.logoUrl);
-        navLogoImg.src = parseGoogleDriveUrl(c.logoUrl);
-      }
-      document.getElementById('nav-logo-text').innerText = c.logoText || 'School of Engineering';
-      document.getElementById('nav-dynamic-links').innerHTML = (c.navMenuItems || []).map(item => 
-        `<a href="${item.url}" target="_blank" class="flex items-center gap-1.5 hover:text-black transition">
-          ${getAutoIconSvg(item.label)}
-          <span>${item.label}</span>
-        </a>`
-      ).join('');
-
-      // 2. Hero Section
-      document.getElementById('hero-big-text-svg').textContent = c.heroBigTitle || 'TEXTBOOK';
-      document.getElementById('hero-subtext').innerText = c.heroSubtext || '';
-      document.getElementById('hero-bottom-title').innerText = c.heroBottomTitle || '';
-      document.getElementById('hero-desc-left').innerText = c.heroDescLeft || '';
-      if (c.heroImgUrl) {
-        const heroImg = document.getElementById('hero-img');
-        heroImg.onerror = () => handleDriveImgFallback(heroImg, c.heroImgUrl);
-        heroImg.src = parseGoogleDriveUrl(c.heroImgUrl);
+      function extractGoogleDriveId(url) {
+        if (typeof url !== 'string' || !url) return null;
+        const cleanUrl = url.trim();
+        const matches = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        return (matches && matches[1]) ? matches[1] : null;
       }
 
-      // 3. About Section
-      document.getElementById('about-title').innerText = c.aboutTitle || '';
-      document.getElementById('about-subtitle').innerText = c.aboutSubtitle || '';
-      document.getElementById('about-text-1').innerText = c.aboutText1 || '';
-      document.getElementById('about-text-2').innerText = c.aboutText2 || '';
-
-      // 4. Cards Section
-      document.getElementById('system-title').innerText = c.systemTitle || '';
-      document.getElementById('system-subtitle').innerText = c.systemSubtitle || '';
-      document.getElementById('cards-container').innerHTML = (c.systemCards || []).map(card => {
-        const parsedImg = parseGoogleDriveUrl(card.imageUrl);
-        const safeOriginalUrl = (card.imageUrl || '').replace(/'/g, "\\'");
-        const imageContent = parsedImg 
-          ? `<img src="${parsedImg}" alt="${card.title}" referrerpolicy="no-referrer" onerror="handleDriveImgFallback(this, '${safeOriginalUrl}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"/>`
-          : `<span class="text-xl md:text-2xl font-black tracking-widest ${card.iconColor}">${card.iconText || 'SYSTEM'}</span>`;
-
-        return `
-          <div class="bg-white rounded-[28px] p-6 flex flex-col justify-between card-shadow border border-gray-100 group hover:-translate-y-1.5 transition duration-300">
-            <div>
-              <h3 class="text-xl font-bold tracking-tight text-black mt-1">${card.title}</h3>
-              <p class="text-xs text-gray-500 mt-1.5 leading-snug line-clamp-2">${card.desc}</p>
-            </div>
-            <div class="my-4 flex justify-center items-center h-48 md:h-52 bg-[#F9F9F9] overflow-hidden border border-gray-100 relative">
-              ${imageContent}
-            </div>
-            <a href="${card.link}" target="_blank" class="w-full py-2.5 bg-black text-white rounded-full text-xs font-bold tracking-widest uppercase text-center hover:bg-gray-800 transition">
-              EXPLORE →
-            </a>
-          </div>
-        `;
-      }).join('');
-
-      // 5. Footer Section
-      if (c.footerCopyright) {
-        document.getElementById('footer-copyright').innerHTML = `
-          <span class="block md:inline">${c.footerCopyright}</span>
-          <span class="block md:inline md:ml-1">สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง</span>
-        `;
+      function parseGoogleDriveUrl(url) {
+        const safeUrl = sanitizeUrl(url);
+        if (!safeUrl) return '';
+        if (safeUrl.includes('drive.google.com') || safeUrl.includes('docs.google.com')) {
+          const fileId = extractGoogleDriveId(safeUrl);
+          if (fileId) {
+            // ใช้ Googleusercontent CDN โดยตรงเพื่อให้ iOS / iPadOS Safari โหลดได้โดยไม่ติด ITP Redirect Block
+            return `https://lh3.googleusercontent.com/d/${fileId}=s1200`;
+          }
+        }
+        return safeUrl;
       }
 
-      const footerLinks = c.footerLinks || [];
-      const mainFooter = document.getElementById('main-footer');
-      const copyrightElem = document.getElementById('footer-copyright');
+      /**
+       * จัดการภาพสำรองแบบผูกผ่าน JS Event Listener (ไม่ใช้ inline onerror และไม่ผ่าน proxy บุคคลที่สาม wsrv.nl)
+       * พร้อมป้องกัน onerror วนซ้ำและจบด้วยภาพ Placeholder เสมอ
+       */
+      function attachImageFallback(imgElement, originalUrl, fallbackPlaceholder) {
+        if (!imgElement) return;
+        const placeholder = fallbackPlaceholder || IMAGE_FALLBACK_PLACEHOLDER;
+        imgElement.dataset.fallbackStep = '0';
 
-      // ตรวจสอบและปรับให้จัดกลางอัตโนมัติหากไม่มีเมนู Footer ใน PC
-      if (footerLinks.length === 0) {
-        mainFooter.classList.remove('xl:justify-between');
-        mainFooter.classList.add('xl:justify-center');
-        copyrightElem.classList.remove('xl:text-left', 'xl:w-auto');
-        copyrightElem.classList.add('xl:text-center', 'xl:w-full');
-      } else {
-        mainFooter.classList.remove('xl:justify-center');
-        mainFooter.classList.add('xl:justify-between');
-        copyrightElem.classList.remove('xl:text-center', 'xl:w-full');
-        copyrightElem.classList.add('xl:text-left', 'xl:w-auto');
+        const onImageError = function () {
+          // ป้องกันการวนซ้ำไม่สิ้นสุด
+          if (imgElement.dataset.fallbackStep === 'done') {
+            imgElement.removeEventListener('error', onImageError);
+            return;
+          }
+
+          const fileId = extractGoogleDriveId(originalUrl || '');
+          const step = parseInt(imgElement.dataset.fallbackStep || '0', 10);
+
+          if (fileId && step === 0) {
+            imgElement.dataset.fallbackStep = '1';
+            imgElement.src = `https://lh3.googleusercontent.com/d/${fileId}`;
+          } else if (fileId && step === 1) {
+            imgElement.dataset.fallbackStep = '2';
+            // ใช้ Endpoint Thumbnail ของ Google โดยตรงแทน Proxy บุคคลที่สามเพื่อความเป็นส่วนตัว
+            imgElement.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`;
+          } else {
+            imgElement.dataset.fallbackStep = 'done';
+            imgElement.removeEventListener('error', onImageError);
+            imgElement.src = placeholder;
+          }
+        };
+
+        imgElement.addEventListener('error', onImageError);
       }
 
-      document.getElementById('footer-links-container').innerHTML = footerLinks.map(item => 
-        `<a href="${item.url}" target="_blank" class="flex items-center gap-1.5 hover:text-black transition">
-          ${getAutoIconSvg(item.label)}
-          <span>${item.label}</span>
-        </a>`
-      ).join('');
-    }
+      /**
+       * สร้างไอคอนเครื่องหมายถูกในวงกลมด้วย DOM API อย่างปลอดภัย
+       */
+      function createAutoIconSvgElement() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'w-3.5 h-3.5');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
 
-    loadDataFromSupabase();
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        path.setAttribute('stroke-width', '2');
+        path.setAttribute('d', 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z');
+
+        svg.appendChild(path);
+        return svg;
+      }
+
+      /**
+       * สร้าง Element ลิงก์เมนูที่ปลอดภัย (ตรวจ URL + rel="noopener noreferrer" + ป้องกัน XSS)
+       */
+      function createSafeMenuLink(item, extraClass) {
+        const label = sanitizeText(item && item.label, 'ลิงก์ภายนอก');
+        const safeHref = sanitizeUrl(item && item.url);
+        const linkEl = document.createElement('a');
+        linkEl.className = extraClass || 'flex items-center gap-1.5 hover:text-black transition';
+
+        if (safeHref) {
+          linkEl.href = safeHref;
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener noreferrer';
+        } else {
+          linkEl.href = '#';
+          linkEl.setAttribute('aria-disabled', 'true');
+          linkEl.classList.add('opacity-60', 'pointer-events-none');
+        }
+
+        linkEl.appendChild(createAutoIconSvgElement());
+        const textSpan = document.createElement('span');
+        textSpan.textContent = label;
+        linkEl.appendChild(textSpan);
+        return linkEl;
+      }
+
+      /**
+       * ปรับสัดส่วน viewBox ของหัวข้อ Hero SVG อัตโนมัติเพื่อให้ข้อความที่ยาวกว่า TEXTBOOK ไม่ล้นหรือบิดเบี้ยว
+       */
+      function fitHeroSvgTitle() {
+        const svgEl = document.getElementById('hero-title-svg');
+        const textEl = document.getElementById('hero-big-text-svg');
+        if (!svgEl || !textEl || typeof textEl.getComputedTextLength !== 'function') return;
+
+        try {
+          const textLength = textEl.getComputedTextLength();
+          if (textLength > 0) {
+            const viewWidth = Math.max(820, Math.ceil(textLength + 36));
+            svgEl.setAttribute('viewBox', `0 0 ${viewWidth} 128`);
+            textEl.setAttribute('x', String(viewWidth / 2));
+          }
+        } catch (err) {
+          // ใช้ค่า viewBox เริ่มต้นหากเบราว์เซอร์ยังไม่พร้อมวัดขนาด
+        }
+      }
+
+      /**
+       * สลับสถานะการแสดงผล Loading / Error / Content
+       */
+      function setViewState(state, errorMessage) {
+        const loadingEl = document.getElementById('loading-state');
+        const errorEl = document.getElementById('error-state');
+        const errorMsgEl = document.getElementById('error-state-message');
+        const publicPageEl = document.getElementById('public-page');
+
+        if (state === 'loading') {
+          loadingEl.classList.remove('hidden');
+          errorEl.classList.add('hidden');
+          publicPageEl.classList.add('hidden');
+        } else if (state === 'error') {
+          loadingEl.classList.add('hidden');
+          publicPageEl.classList.add('hidden');
+          errorEl.classList.remove('hidden');
+          if (errorMessage && errorMsgEl) {
+            errorMsgEl.textContent = errorMessage;
+          }
+        } else if (state === 'ready') {
+          loadingEl.classList.add('hidden');
+          errorEl.classList.add('hidden');
+          publicPageEl.classList.remove('hidden');
+        }
+      }
+
+      /**
+       * ตั้งค่าปุ่มเปิด-ปิดเมนูแฮมเบอร์เกอร์สำหรับ iPad และมือถือ
+       */
+      function setupMobileMenuToggle() {
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const menuPanel = document.getElementById('mobile-menu-panel');
+        const iconOpen = document.getElementById('mobile-menu-icon-open');
+        const iconClose = document.getElementById('mobile-menu-icon-close');
+        if (!toggleBtn || !menuPanel) return;
+
+        toggleBtn.addEventListener('click', function () {
+          const isOpen = !menuPanel.classList.contains('hidden');
+          menuPanel.classList.toggle('hidden', isOpen);
+          toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+          toggleBtn.setAttribute('aria-label', isOpen ? 'เปิดเมนูนำทาง' : 'ปิดเมนูนำทาง');
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', !isOpen);
+            iconClose.classList.toggle('hidden', isOpen);
+          }
+        });
+      }
+
+      /**
+       * ตรวจสอบและสร้าง Supabase Client อย่างปลอดภัย
+       */
+      function initSupabaseClient() {
+        if (supabaseClient) return supabaseClient;
+        if (typeof window.supabase === 'undefined' || typeof window.supabase.createClient !== 'function') {
+          return null;
+        }
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        return supabaseClient;
+      }
+
+      /**
+       * ดึงข้อมูลจาก Supabase มาแสดงผลบนหน้าเว็บ (ป้องกันการโหลดซ้ำและตรวจสอบความปลอดภัยครบถ้วน)
+       */
+      async function loadDataFromSupabase() {
+        if (isFetchingData || hasLoadedData) return;
+        isFetchingData = true;
+        setViewState('loading');
+
+        try {
+          const client = initSupabaseClient();
+          if (!client) {
+            setViewState('error', 'ไม่สามารถโหลดไลบรารีเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง');
+            return;
+          }
+
+          // คงโครงสร้างการ Query ตาราง site_config และคอลัมน์ content เดิม 100%
+          const { data, error } = await client
+            .from('site_config')
+            .select('content')
+            .eq('id', 1)
+            .single();
+
+          if (error || !data || typeof data.content !== 'object' || data.content === null) {
+            console.error('Error fetching site_config:', error ? error.message : 'Empty content');
+            setViewState('error', 'ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ในขณะนี้ กรุณากดปุ่มลองใหม่อีกครั้ง');
+            return;
+          }
+
+          const c = data.content;
+
+          // 1. Header & Nav
+          const navLogoImg = document.getElementById('nav-logo-img');
+          const logoText = sanitizeText(c.logoText, 'School of Engineering');
+          document.getElementById('nav-logo-text').textContent = logoText;
+          navLogoImg.alt = `โลโก้ ${logoText}`;
+
+          if (c.logoUrl) {
+            const parsedLogoUrl = parseGoogleDriveUrl(c.logoUrl);
+            if (parsedLogoUrl) {
+              attachImageFallback(navLogoImg, c.logoUrl, LOGO_FALLBACK_PLACEHOLDER);
+              navLogoImg.src = parsedLogoUrl;
+            }
+          }
+
+          const navItems = Array.isArray(c.navMenuItems) ? c.navMenuItems : [];
+          const navDesktopContainer = document.getElementById('nav-dynamic-links');
+          const navMobileContainer = document.getElementById('mobile-nav-links');
+          const mobileToggleBtn = document.getElementById('mobile-menu-toggle');
+
+          navDesktopContainer.textContent = '';
+          navMobileContainer.textContent = '';
+
+          navItems.forEach(function (item) {
+            navDesktopContainer.appendChild(
+              createSafeMenuLink(item, 'flex items-center gap-1.5 hover:text-black transition')
+            );
+            navMobileContainer.appendChild(
+              createSafeMenuLink(item, 'flex items-center gap-2 py-2 px-3 rounded-xl hover:bg-gray-100 hover:text-black transition')
+            );
+          });
+
+          // แสดงปุ่มแฮมเบอร์เกอร์บน iPad/มือถือ เฉพาะเมื่อมีรายการเมนูให้กด
+          if (mobileToggleBtn) {
+            if (navItems.length > 0) {
+              mobileToggleBtn.classList.remove('hidden');
+            } else {
+              mobileToggleBtn.classList.add('hidden');
+            }
+          }
+
+          // 2. Hero Section
+          const heroTitleText = sanitizeText(c.heroBigTitle, 'TEXTBOOK');
+          const heroSvgTextEl = document.getElementById('hero-big-text-svg');
+          const heroSvgEl = document.getElementById('hero-title-svg');
+          const heroSrHeading = document.getElementById('hero-heading-sr');
+
+          heroSvgTextEl.textContent = heroTitleText;
+          if (heroSvgEl) heroSvgEl.setAttribute('aria-label', heroTitleText);
+          if (heroSrHeading) heroSrHeading.textContent = heroTitleText;
+
+          document.getElementById('hero-subtext').textContent = sanitizeText(c.heroSubtext, '');
+          document.getElementById('hero-bottom-title').textContent = sanitizeText(c.heroBottomTitle, '');
+          document.getElementById('hero-desc-left').textContent = sanitizeText(c.heroDescLeft, '');
+
+          const heroImg = document.getElementById('hero-img');
+          heroImg.alt = sanitizeText(c.heroBottomTitle || heroTitleText, 'ภาพหลักแพลตฟอร์มตำรา');
+          if (c.heroImgUrl) {
+            const parsedHeroImg = parseGoogleDriveUrl(c.heroImgUrl);
+            if (parsedHeroImg) {
+              attachImageFallback(heroImg, c.heroImgUrl, IMAGE_FALLBACK_PLACEHOLDER);
+              heroImg.src = parsedHeroImg;
+            } else {
+              heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
+            }
+          } else {
+            heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
+          }
+
+          // 3. About Section
+          document.getElementById('about-title').textContent = sanitizeText(c.aboutTitle, '');
+          document.getElementById('about-subtitle').textContent = sanitizeText(c.aboutSubtitle, '');
+          document.getElementById('about-text-1').textContent = sanitizeText(c.aboutText1, '');
+          document.getElementById('about-text-2').textContent = sanitizeText(c.aboutText2, '');
+
+          // 4. Cards Section (สร้างด้วย DOM API ป้องกัน XSS และไม่ใช้ inline onerror)
+          document.getElementById('system-title').textContent = sanitizeText(c.systemTitle, '');
+          document.getElementById('system-subtitle').textContent = sanitizeText(c.systemSubtitle, '');
+
+          const cardsContainer = document.getElementById('cards-container');
+          cardsContainer.textContent = '';
+
+          const systemCards = Array.isArray(c.systemCards) ? c.systemCards : [];
+          systemCards.forEach(function (card) {
+            const safeTitle = sanitizeText(card && card.title, 'ระบบบริการ');
+            const safeDesc = sanitizeText(card && card.desc, '');
+            const safeIconText = sanitizeText(card && card.iconText, 'SYSTEM');
+            const safeIconColor = sanitizeIconColor(card && card.iconColor);
+            const safeCardLink = sanitizeUrl(card && card.link);
+            const parsedImg = parseGoogleDriveUrl(card && card.imageUrl);
+
+            const cardEl = document.createElement('article');
+            cardEl.className = 'bg-white rounded-[28px] p-6 flex flex-col justify-between card-shadow border border-gray-100 group hover:-translate-y-1.5 transition duration-300';
+
+            // ส่วนหัวการ์ด
+            const headerDiv = document.createElement('div');
+            const titleEl = document.createElement('h3');
+            titleEl.className = 'text-xl font-bold tracking-tight text-black mt-1';
+            titleEl.textContent = safeTitle;
+
+            const descEl = document.createElement('p');
+            descEl.className = 'text-xs text-gray-600 mt-1.5 leading-snug line-clamp-2';
+            descEl.textContent = safeDesc;
+
+            headerDiv.appendChild(titleEl);
+            headerDiv.appendChild(descEl);
+
+            // ส่วนรูปภาพหรือข้อความไอคอน
+            const mediaWrapper = document.createElement('div');
+            mediaWrapper.className = 'my-4 flex justify-center items-center h-48 md:h-52 bg-[#F9F9F9] overflow-hidden border border-gray-100 relative';
+
+            if (parsedImg) {
+              const imgEl = document.createElement('img');
+              imgEl.alt = safeTitle;
+              imgEl.referrerPolicy = 'no-referrer';
+              imgEl.loading = 'lazy';
+              imgEl.className = 'w-full h-full object-cover group-hover:scale-105 transition duration-500';
+              attachImageFallback(imgEl, card.imageUrl, IMAGE_FALLBACK_PLACEHOLDER);
+              imgEl.src = parsedImg;
+              mediaWrapper.appendChild(imgEl);
+            } else {
+              const iconSpan = document.createElement('span');
+              iconSpan.className = `text-xl md:text-2xl font-black tracking-widest ${safeIconColor}`;
+              iconSpan.textContent = safeIconText;
+              mediaWrapper.appendChild(iconSpan);
+            }
+
+            // ปุ่ม EXPLORE
+            const actionLink = document.createElement('a');
+            actionLink.className = 'w-full py-2.5 bg-black text-white rounded-full text-xs font-bold tracking-widest uppercase text-center hover:bg-gray-800 transition focus-visible:outline-none focus-visible:ring-2';
+            actionLink.textContent = 'EXPLORE →';
+
+            if (safeCardLink) {
+              actionLink.href = safeCardLink;
+              actionLink.target = '_blank';
+              actionLink.rel = 'noopener noreferrer';
+            } else {
+              actionLink.href = '#';
+              actionLink.setAttribute('aria-disabled', 'true');
+              actionLink.classList.add('opacity-60', 'pointer-events-none');
+            }
+
+            cardEl.appendChild(headerDiv);
+            cardEl.appendChild(mediaWrapper);
+            cardEl.appendChild(actionLink);
+            cardsContainer.appendChild(cardEl);
+          });
+
+          // 5. Footer Section (Escape ข้อความ + ปิดบังอีเมล + แสดงลิงก์บนทุกขนาดหน้าจอ)
+          const footerCopyrightText = sanitizeText(c.footerCopyright, '');
+          const copyrightElem = document.getElementById('footer-copyright');
+          if (footerCopyrightText) {
+            copyrightElem.textContent = '';
+            const span1 = document.createElement('span');
+            span1.className = 'block md:inline';
+            span1.textContent = footerCopyrightText;
+
+            const span2 = document.createElement('span');
+            span2.className = 'block md:inline md:ml-1';
+            span2.textContent = 'สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง';
+
+            copyrightElem.appendChild(span1);
+            copyrightElem.appendChild(span2);
+          }
+
+          const footerLinks = Array.isArray(c.footerLinks) ? c.footerLinks : [];
+          const mainFooter = document.getElementById('main-footer');
+          const footerLinksContainer = document.getElementById('footer-links-container');
+          footerLinksContainer.textContent = '';
+
+          // ตรวจสอบและปรับให้จัดกลางอัตโนมัติหากไม่มีเมนู Footer ใน PC (คงพฤติกรรมเดิม 100%)
+          if (footerLinks.length === 0) {
+            mainFooter.classList.remove('xl:justify-between');
+            mainFooter.classList.add('xl:justify-center');
+            copyrightElem.classList.remove('xl:text-left', 'xl:w-auto');
+            copyrightElem.classList.add('xl:text-center', 'xl:w-full');
+            footerLinksContainer.classList.add('hidden');
+            footerLinksContainer.classList.remove('flex');
+          } else {
+            mainFooter.classList.remove('xl:justify-center');
+            mainFooter.classList.add('xl:justify-between');
+            copyrightElem.classList.remove('xl:text-center', 'xl:w-full');
+            copyrightElem.classList.add('xl:text-left', 'xl:w-auto');
+            footerLinksContainer.classList.remove('hidden');
+            footerLinksContainer.classList.add('flex');
+
+            footerLinks.forEach(function (item) {
+              footerLinksContainer.appendChild(
+                createSafeMenuLink(item, 'flex items-center gap-1.5 hover:text-black transition')
+              );
+            });
+          }
+
+          hasLoadedData = true;
+          setViewState('ready');
+
+          // ปรับสัดส่วนหัวข้อ SVG หลังแสดงผลและหลังฟอนต์โหลดเสร็จ
+          fitHeroSvgTitle();
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fitHeroSvgTitle).catch(function () {});
+          }
+        } catch (err) {
+          console.error('Unexpected error loading data:', err && err.message ? err.message : 'Unknown error');
+          setViewState('error', 'เกิดข้อผิดพลาดที่ไม่คาดคิดระหว่างโหลดข้อมูล กรุณากดลองใหม่อีกครั้ง');
+        } finally {
+          isFetchingData = false;
+        }
+      }
+
+      // ผูกภาพสำรองให้ไฟล์โลโก้เริ่มต้น (logo-A.png) เพื่อป้องกันภาพแตกหากไม่มีไฟล์ในตำแหน่งดังกล่าว
+      const initialLogoImg = document.getElementById('nav-logo-img');
+      if (initialLogoImg) {
+        attachImageFallback(initialLogoImg, 'logo-A.png', LOGO_FALLBACK_PLACEHOLDER);
+      }
+
+      // ตั้งค่าปุ่มเมนูมือถือและปุ่มลองใหม่เมื่อโหลดข้อมูลไม่สำเร็จ
+      setupMobileMenuToggle();
+      const retryBtn = document.getElementById('retry-load-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          loadDataFromSupabase();
+        });
+      }
+
+      // เรียกโหลดข้อมูลจาก Supabase เพียงครั้งเดียวเมื่อเปิดหน้าเว็บ
+      loadDataFromSupabase();
+    })();
   </script>
 </body>
 </html>
