@@ -8,38 +8,52 @@
   <!-- Favicon แบบ Inline SVG ป้องกัน 404 จาก /favicon.ico -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000000'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='900' fill='%23FFFFFF'%3EE%3C/text%3E%3C/svg%3E">
 
-  <!-- Referrer Policy ระดับเอกสาร (แนะนำให้ตั้ง Security Headers เพิ่มเติมที่ระดับโฮสต์ด้วย) -->
+  <!-- Referrer Policy ระดับเอกสาร (ทำงานจริงในเบราว์เซอร์ และแนะนำให้ตั้งซ้ำใน HTTP Header ของโฮสต์ด้วย) -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- SEO & Open Graph Metadata (ปรับแก้ URL ด้านล่างให้ตรงกับโดเมนจริงเมื่อนำขึ้นโฮสต์) -->
+  <!--
+    SEO & Open Graph Metadata:
+    - ตั้งค่าโดเมนจริงสำหรับ GitHub Pages (https://textbook-th.github.io/Official-site/) เรียบร้อยแล้ว
+    - ตรวจสอบให้มีไฟล์ og-image.png (ขนาด 1200x630 px) วางอยู่ที่โฟลเดอร์หลักของ repository Official-site
+      เพื่อให้บอต Facebook / LINE / Search Engine ที่ไม่รัน JavaScript แสดงภาพตัวอย่างลิงก์ได้ตรง 100%
+  -->
   <meta name="description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
   <meta name="theme-color" content="#ECECEC">
-  <link id="canonical-link" rel="canonical" href="https://textbook-platform.local/">
+  <link id="canonical-link" rel="canonical" href="https://textbook-th.github.io/Official-site/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
   <meta property="og:site_name" content="TEXTBOOK PLATFORM">
-  <meta id="og-url-meta" property="og:url" content="https://textbook-platform.local/">
+  <meta id="og-url-meta" property="og:url" content="https://textbook-th.github.io/Official-site/">
   <meta property="og:title" content="TEXTBOOK PLATFORM | School of Engineering">
   <meta property="og:description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
-  <meta id="og-image-meta" property="og:image" content="https://textbook-platform.local/og-image.png">
+  <meta id="og-image-meta" property="og:image" content="https://textbook-th.github.io/Official-site/og-image.png">
+  <meta property="og:image:alt" content="TEXTBOOK PLATFORM | School of Engineering">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TEXTBOOK PLATFORM | School of Engineering">
   <meta name="twitter:description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
-  <meta id="twitter-image-meta" name="twitter:image" content="https://textbook-platform.local/og-image.png">
+  <meta id="twitter-image-meta" name="twitter:image" content="https://textbook-th.github.io/Official-site/og-image.png">
 
   <!--
-    Content Security Policy:
-    - จำกัด img-src เฉพาะโดเมนที่ใช้งานจริง (lh3.googleusercontent.com, *.googleusercontent.com, drive.google.com, Supabase)
-    - หมายเหตุสำหรับโฮสต์จริง (ข้อ 1 และ 2): เมื่อย้าย <script> ด้านล่างไปเป็นไฟล์แยก (เช่น app.js) หรือใช้ SHA-256 hash/nonce
-      ให้ลบ 'unsafe-inline' ออกจาก script-src และตั้ง Header ระดับโฮสต์เพิ่ม ได้แก่:
-      Content-Security-Policy (พร้อม frame-ancestors 'none'), X-Content-Type-Options: nosniff,
-      Referrer-Policy: strict-origin-when-cross-origin, และ Permissions-Policy
+    Content Security Policy & Production Server Security Headers:
+    - เพิ่ม script-src-attr 'none' และ style-src-attr 'none' เพื่อบล็อก inline event handler และ inline style attribute ทั้งหมด
+    - อนุญาต img-src สำหรับโดเมน GitHub Pages (https://textbook-th.github.io) และ GitHub Raw (https://raw.githubusercontent.com) เพื่อดึงโลโก้จาก Repository textbook-TH/Add-site
+    - คงไฟล์นี้แบบ Single-File เพื่อให้เปิดใช้งานและพรีวิวได้ทันที 100%
+    - เมื่อนำขึ้นโฮสต์ที่รองรับการตั้งค่า HTTP Response Headers ระดับเซิร์ฟเวอร์ แนะนำให้ตั้งค่าเพิ่มเติมดังนี้:
+      1) Content-Security-Policy: (เพิ่ม frame-ancestors 'none'; และหากแยก <script>/<style> เป็นไฟล์ภายนอก ให้ลบ 'unsafe-inline' ออก)
+      2) X-Content-Type-Options: nosniff
+      3) Referrer-Policy: strict-origin-when-cross-origin
+      4) Permissions-Policy: camera=(), microphone=(), geolocation=()
+      5) Strict-Transport-Security: max-age=31536000; includeSubDomains
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com https://dvzzpuorytdvdawolken.supabase.co; connect-src 'self' https://dvzzpuorytdvdawolken.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://textbook-th.github.io https://raw.githubusercontent.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com https://dvzzpuorytdvdawolken.supabase.co; connect-src 'self' https://dvzzpuorytdvdawolken.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
 
-  <!-- Preconnect ไปยัง Supabase เพื่อให้เชื่อมต่อฐานข้อมูลได้เร็วขึ้นตั้งแต่เริ่มโหลดหน้า -->
+  <!-- Preconnect ไปยัง Supabase และ GitHub Pages (สำหรับโลโก้ส่วนหัว) เพื่อให้โหลดได้เร็วขึ้นตั้งแต่เริ่มเปิดหน้า -->
   <link rel="dns-prefetch" href="https://dvzzpuorytdvdawolken.supabase.co">
   <link rel="preconnect" href="https://dvzzpuorytdvdawolken.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://textbook-th.github.io">
+  <link rel="preconnect" href="https://textbook-th.github.io" crossorigin>
 
   <!-- Google Fonts พร้อม Preconnect, display=swap และตัดน้ำหนักฟอนต์ที่ไม่ได้ใช้งาน (300, 800) ออก -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,8 +333,8 @@
     <header class="border-b border-gray-200/50">
       <nav aria-label="เมนูนำทางหลัก" class="px-6 md:px-10 py-6 flex items-center justify-between">
         <div id="nav-logo" class="flex items-center gap-3 w-auto justify-start">
-          <!-- ใช้ภาพ SVG เริ่มต้นเพื่อป้องกัน 404 หากยังไม่มีไฟล์ logo-A.png บนโฮสต์ และจะโหลดจากฐานข้อมูล/สำรองเมื่อพร้อม -->
-          <img id="nav-logo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000000'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-size='22' font-weight='900' fill='%23FFFFFF'%3EE%3C/text%3E%3C/svg%3E" width="36" height="36" alt="โลโก้คณะวิศวกรรมศาสตร์" referrerpolicy="no-referrer" decoding="async" class="w-8 h-8 md:w-9 md:h-9 object-cover rounded-full"/>
+          <!-- ดึงโลโก้หลักจาก GitHub Pages (textbook-TH/Add-site/logo.png) พร้อมระบบสำรองอัตโนมัติผ่าน JS -->
+          <img id="nav-logo-img" src="https://textbook-th.github.io/Add-site/logo.png" width="36" height="36" alt="โลโก้คณะวิศวกรรมศาสตร์" referrerpolicy="no-referrer" decoding="async" class="w-8 h-8 md:w-9 md:h-9 object-cover rounded-full"/>
           <span id="nav-logo-text" class="font-black text-lg md:text-xl tracking-wider text-black">School of Engineering</span>
         </div>
 
@@ -444,7 +458,7 @@
       const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // อายุแคชสูงสุด 6 ชั่วโมง
       const REQUEST_TIMEOUT_MS = 10000; // หมดเวลาการเชื่อมต่อ 10 วินาที
       const SDK_RELOAD_TIMEOUT_MS = 10000; // หมดเวลาการโหลดไลบรารีใหม่ 10 วินาที
-      const VISIBILITY_REFRESH_MIN_INTERVAL_MS = 60 * 1000; // ช่วงเวลาขั้นต่ำ 60 วินาทีก่อนดึงข้อมูลใหม่เมื่อสลับแท็บกลับมา
+      const VISIBILITY_REFRESH_MIN_INTERVAL_MS = 5 * 60 * 1000; // เว้นระยะอย่างน้อย 5 นาทีก่อนดึงข้อมูลใหม่เมื่อสลับแท็บกลับมา เพื่อลดการโหลดซ้ำ
 
       // ขนาดรูปที่เหมาะสมตามตำแหน่งแสดงผลจริงสำหรับ Google Drive (ลดจาก =s1200)
       const DRIVE_IMAGE_SIZE_LOGO = 128;
@@ -454,9 +468,8 @@
       // โฮสต์ Google Drive ที่ตรวจสอบด้วย hostname โดยตรง
       const GOOGLE_DRIVE_HOSTS = new Set(['drive.google.com', 'docs.google.com']);
 
-      // (ตัวเลือก) รายการ allowlist โดเมนลิงก์ภายนอก: หากระบุรายการในอาร์เรย์นี้ ระบบจะอนุญาตเฉพาะโดเมนที่กำหนด
-      // ค่าเริ่มต้นเป็นอาร์เรย์ว่างเพื่อไม่ให้บล็อกลิงก์ระบบเดิมที่ตั้งค่าไว้ในฐานข้อมูล
-      const ALLOWED_EXTERNAL_LINK_HOSTS = [];
+      // รายชื่อคีย์ที่เป็น URL เพื่อใช้คัดกรองก่อนบันทึกแคชและก่อนแสดงผล
+      const URL_FIELD_KEYS = new Set(['url', 'link', 'logoUrl', 'heroImgUrl', 'imageUrl']);
 
       // ตัวแปรป้องกันการโหลดข้อมูลซ้ำ (Single-flight / Duplicate Fetch Guard)
       let isFetchingData = false;
@@ -465,14 +478,43 @@
       let lastRenderedSignature = '';
       let lastFetchCompletedAt = 0;
 
-      // การปิดบังอีเมลโดเมนสถาบันระดับฝั่งหน้าเว็บ (UI Masking) โดยไม่ระบุข้อความโดเมนตรงในซอร์สโค้ด
-      // หมายเหตุ: การปิดบังฝั่งไคลเอนต์เป็นเพียงการพรางตาในหน้าแสดงผล ควรป้องกันข้อมูลส่วนบุคคลตั้งแต่ระดับฐานข้อมูล/RLS ร่วมด้วย
+      // การปิดบังอีเมลโดเมนสถาบันระดับหน้าแสดงผล (UI/Storage/Console Masking) โดยไม่ระบุข้อความอีเมลสถาบันตรงในซอร์สโค้ด
+      // หมายเหตุ: การปิดบังฝั่งไคลเอนต์เป็นการป้องกันการแสดงผลเท่านั้น ควรควบคุมสิทธิ์ระดับฐานข้อมูล (Supabase RLS) ร่วมด้วย
       const PROTECTED_AT_DOMAIN = String.fromCharCode(64, 107, 109, 105, 116, 108, 46, 97, 99, 46, 116, 104);
-      const PROTECTED_DOMAIN_CORE = PROTECTED_AT_DOMAIN.slice(1).replace(/\./g, '\\.');
-      const PROTECTED_EMAIL_PATTERN = `[a-zA-Z0-9._%+-]*(?:@|%40|&#64;|&#x40;)${PROTECTED_DOMAIN_CORE}`;
+      const PROTECTED_DOMAIN_HOST = PROTECTED_AT_DOMAIN.slice(1);
+      const PROTECTED_DOMAIN_CORE = PROTECTED_DOMAIN_HOST
+        .split('.')
+        .map(function (part) {
+          return part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        })
+        .join('[\\s\\u200B-\\u200D\\uFEFF]*\\.[\\s\\u200B-\\u200D\\uFEFF]*');
+      const PROTECTED_EMAIL_PATTERN =
+        `[a-zA-Z0-9._%+-]*[\\s\\u200B-\\u200D\\uFEFF]*(?:@|\\uFF20|%40|%2540|&#64;|&#x40;)[\\s\\u200B-\\u200D\\uFEFF]*${PROTECTED_DOMAIN_CORE}`;
       // แยก Regex สำหรับ replace (มี flag g) และ test (ไม่มี flag g) เพื่อป้องกันปัญหา lastIndex ค้าง
       const PROTECTED_EMAIL_REPLACE_REGEX = new RegExp(PROTECTED_EMAIL_PATTERN, 'gi');
       const PROTECTED_EMAIL_TEST_REGEX = new RegExp(PROTECTED_EMAIL_PATTERN, 'i');
+
+      // การควบคุม Allowlist ลิงก์ภายนอกให้ตรงกับการใช้งานจริง:
+      // - ระบุเฉพาะโดเมนหลักที่ใช้จริง (สถาบัน, Supabase, Google Docs/Drive/Forms) ใน ALLOWED_EXTERNAL_LINK_HOSTS
+      // - ระบุพาธเต็มของหน้าเว็บทางการบน GitHub Pages (https://textbook-th.github.io/Official-site) ใน ALLOWED_EXTERNAL_LINK_PREFIXES
+      //   เพื่อไม่เปิดกว้างให้ repository อื่นบน github.io
+      // - ตั้ง STRICT_EXTERNAL_LINK_ALLOWLIST = false (โหมดตรวจสอบและแจ้งเตือนใน Console โดยยังกัน javascript:, username/password และอีเมลสถาบัน 100%)
+      //   เพื่อให้ลิงก์จริงทั้งหมดใน site_config ใช้งานได้ 100% ไม่ถูกปิดเงียบ หากตรวจครบทุกปุ่มและเพิ่มลงรายการครบแล้วสามารถเปลี่ยนเป็น true ได้ทันที
+      const STRICT_EXTERNAL_LINK_ALLOWLIST = false;
+      const ALLOWED_EXTERNAL_LINK_HOSTS = [
+        PROTECTED_DOMAIN_HOST,
+        'dvzzpuorytdvdawolken.supabase.co',
+        'docs.google.com',
+        'drive.google.com',
+        'forms.gle'
+      ];
+      const ALLOWED_EXTERNAL_LINK_PREFIXES = [
+        'https://textbook-th.github.io/Official-site'
+      ];
+
+      // โลโก้หลักจาก GitHub (Repository: textbook-TH/Add-site) และลิงก์สำรองจาก GitHub Raw
+      const GITHUB_LOGO_URL = 'https://textbook-th.github.io/Add-site/logo.png';
+      const GITHUB_LOGO_RAW_FALLBACK_URL = 'https://raw.githubusercontent.com/textbook-TH/Add-site/main/logo.png';
 
       // ภาพสำรองสุดท้าย (Inline SVG Placeholder) เพื่อป้องกันรูปเสียและป้องกัน onerror วนซ้ำ
       const IMAGE_FALLBACK_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F3F4F6'/%3E%3Cg fill='none' stroke='%239CA3AF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='140' y='95' width='120' height='90' rx='12'/%3E%3Ccircle cx='175' cy='125' r='10'/%3E%3Cpath d='M145 175l35-35 28 28 20-20 27 27'/%3E%3C/g%3E%3Ctext x='200' y='225' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%236B7280' letter-spacing='2'%3EIMAGE UNAVAILABLE%3C/text%3E%3C/svg%3E";
@@ -490,14 +532,47 @@
         if (typeof input !== 'string' || !input) return false;
         if (PROTECTED_EMAIL_TEST_REGEX.test(input)) return true;
         try {
-          const decoded = decodeURIComponent(input);
-          if (decoded !== input && PROTECTED_EMAIL_TEST_REGEX.test(decoded)) {
-            return true;
+          const decodedOnce = decodeURIComponent(input);
+          if (decodedOnce !== input) {
+            if (PROTECTED_EMAIL_TEST_REGEX.test(decodedOnce)) return true;
+            const decodedTwice = decodeURIComponent(decodedOnce);
+            if (decodedTwice !== decodedOnce && PROTECTED_EMAIL_TEST_REGEX.test(decodedTwice)) {
+              return true;
+            }
           }
         } catch (err) {
           // ข้ามหากสตริงมีการเข้ารหัสเปอร์เซ็นต์ไม่สมบูรณ์
         }
         return false;
+      }
+
+      // ปิดบังอีเมลสถาบันในอ็อบเจกต์ site_config ทั้งหมดก่อนบันทึกแคชลง localStorage และก่อนนำไปแสดงผล
+      function sanitizeSiteConfigPayload(value, depth, fieldKey) {
+        const currentDepth = typeof depth === 'number' ? depth : 0;
+        if (currentDepth > 10 || value === null || value === undefined) {
+          return value;
+        }
+        if (typeof value === 'string') {
+          if (fieldKey && URL_FIELD_KEYS.has(fieldKey) && containsProtectedEmail(value)) {
+            return '';
+          }
+          return maskProtectedEmails(value);
+        }
+        if (Array.isArray(value)) {
+          return value.map(function (item) {
+            return sanitizeSiteConfigPayload(item, currentDepth + 1, '');
+          });
+        }
+        if (typeof value === 'object') {
+          const cleanedObj = {};
+          const keys = Object.keys(value);
+          for (let i = 0; i < keys.length; i++) {
+            const key = keys[i];
+            cleanedObj[key] = sanitizeSiteConfigPayload(value[key], currentDepth + 1, key);
+          }
+          return cleanedObj;
+        }
+        return value;
       }
 
       function sanitizeText(value, defaultValue = '') {
@@ -506,24 +581,71 @@
         return cleaned.length > 0 ? cleaned : defaultValue;
       }
 
-      function isHostAllowedByAllowlist(hostname) {
-        if (!Array.isArray(ALLOWED_EXTERNAL_LINK_HOSTS) || ALLOWED_EXTERNAL_LINK_HOSTS.length === 0) {
-          return true;
+      function isUrlAllowedByAllowlist(parsedUrl) {
+        if (!parsedUrl || !parsedUrl.hostname) return false;
+        const normalizedHost = String(parsedUrl.hostname || '').toLowerCase().trim();
+        if (!normalizedHost) return false;
+
+        // อนุญาตโดเมนเดียวกับหน้าเว็บปัจจุบันโดยอัตโนมัติ (รองรับลิงก์ภายในโฮสต์เดียวกัน)
+        try {
+          const currentHost = window.location && window.location.hostname
+            ? String(window.location.hostname).toLowerCase().trim()
+            : '';
+          if (currentHost && normalizedHost === currentHost) {
+            return true;
+          }
+        } catch (err) {
+          // ข้ามหากไม่สามารถอ่าน hostname ปัจจุบันได้
         }
-        const normalizedHost = String(hostname || '').toLowerCase();
-        return ALLOWED_EXTERNAL_LINK_HOSTS.some(function (allowed) {
+
+        // ตรวจโดเมนเฉพาะที่อนุญาตแบบเข้มงวด
+        const hostAllowed = Array.isArray(ALLOWED_EXTERNAL_LINK_HOSTS) && ALLOWED_EXTERNAL_LINK_HOSTS.some(function (allowed) {
           const cleanAllowed = String(allowed || '').toLowerCase().trim();
           return cleanAllowed && (normalizedHost === cleanAllowed || normalizedHost.endsWith('.' + cleanAllowed));
         });
+        if (hostAllowed) return true;
+
+        // ตรวจลิงก์แบบระบุโดเมนและพาธเต็ม (Exact Origin + Path Prefix)
+        if (Array.isArray(ALLOWED_EXTERNAL_LINK_PREFIXES) && ALLOWED_EXTERNAL_LINK_PREFIXES.length > 0) {
+          return ALLOWED_EXTERNAL_LINK_PREFIXES.some(function (prefix) {
+            if (typeof prefix !== 'string' || !prefix.trim()) return false;
+            try {
+              const allowedUrl = new URL(prefix.trim());
+              if (allowedUrl.origin !== parsedUrl.origin) return false;
+              const allowedPath = allowedUrl.pathname.replace(/\/+$/, '');
+              const targetPath = parsedUrl.pathname.replace(/\/+$/, '');
+              return targetPath === allowedPath || targetPath.startsWith(allowedPath + '/');
+            } catch (err) {
+              return false;
+            }
+          });
+        }
+
+        return false;
       }
 
       function sanitizeUrl(rawUrl, options) {
         if (typeof rawUrl !== 'string') return null;
         const trimmed = rawUrl.trim();
         if (!trimmed) return null;
+        if (containsProtectedEmail(trimmed)) return null;
+
+        // รองรับ relative path ภายในโฮสต์เดียวกันอย่างปลอดภัย (ไม่รับ protocol-relative //)
+        const isExplicitRelativePath =
+          (trimmed.startsWith('/') && !trimmed.startsWith('//')) ||
+          trimmed.startsWith('./') ||
+          trimmed.startsWith('../');
 
         try {
-          const parsed = new URL(trimmed);
+          const canResolveRelative =
+            isExplicitRelativePath &&
+            window.location &&
+            (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+
+          const parsed = canResolveRelative
+            ? new URL(trimmed, window.location.href)
+            : new URL(trimmed);
+
           if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
             return null;
           }
@@ -535,8 +657,13 @@
             return null;
           }
           const enforceAllowlist = !(options && options.skipAllowlist === true);
-          if (enforceAllowlist && !isHostAllowedByAllowlist(parsed.hostname)) {
-            return null;
+          if (enforceAllowlist && !isUrlAllowedByAllowlist(parsed)) {
+            const auditTarget = maskProtectedEmails(`${parsed.origin}${parsed.pathname}`);
+            if (STRICT_EXTERNAL_LINK_ALLOWLIST) {
+              console.warn('Blocked external link not in allowlist:', auditTarget);
+              return null;
+            }
+            console.warn('External link outside strict allowlist (audit mode - still enabled):', auditTarget);
           }
           return parsed.href;
         } catch (err) {
@@ -579,6 +706,23 @@
         return null;
       }
 
+      // แปลงลิงก์ไฟล์ภาพจากหน้า GitHub (/blob/) ให้เป็นลิงก์ภาพดิบ (raw.githubusercontent.com) อัตโนมัติ
+      function parseGitHubRawUrl(url) {
+        if (typeof url !== 'string' || !url) return url;
+        try {
+          const parsed = new URL(url.trim());
+          if (parsed.hostname.toLowerCase() === 'github.com') {
+            const blobMatch = parsed.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
+            if (blobMatch) {
+              return `https://raw.githubusercontent.com/${blobMatch[1]}/${blobMatch[2]}/${blobMatch[3]}`;
+            }
+          }
+        } catch (err) {
+          return url;
+        }
+        return url;
+      }
+
       function parseGoogleDriveUrl(url, maxSize) {
         const safeUrl = sanitizeUrl(url, { skipAllowlist: true });
         if (!safeUrl) return '';
@@ -589,17 +733,32 @@
             return `https://lh3.googleusercontent.com/d/${fileId}=s${targetSize}`;
           }
         }
-        return safeUrl;
+        return parseGitHubRawUrl(safeUrl);
       }
 
-      // ป้องกันการผูก error listener ซ้ำซ้อนเมื่ออัปเดต src รูปภาพใหม่
-      function attachImageFallback(imgElement, originalUrl, fallbackPlaceholder, maxSize) {
+      // ป้องกันการผูก error listener ซ้ำซ้อนเมื่ออัปเดต src รูปภาพใหม่ และรองรับรายการ URL สำรองตามลำดับ
+      function attachImageFallback(imgElement, originalUrl, fallbackPlaceholder, maxSize, extraFallbacks) {
         if (!imgElement) return;
         const placeholder = fallbackPlaceholder || IMAGE_FALLBACK_PLACEHOLDER;
         const targetSize = typeof maxSize === 'number' && maxSize > 0 ? Math.round(maxSize) : DRIVE_IMAGE_SIZE_CARD;
+        const extraQueue = Array.isArray(extraFallbacks)
+          ? extraFallbacks.filter(function (u) { return typeof u === 'string' && u.length > 0; })
+          : [];
 
         if (typeof imgElement._fallbackHandler === 'function') {
           imgElement.removeEventListener('error', imgElement._fallbackHandler);
+        }
+
+        const fileId = extractGoogleDriveId(originalUrl || '');
+        const fallbackCandidates = [];
+        if (fileId) {
+          fallbackCandidates.push(`https://lh3.googleusercontent.com/d/${fileId}`);
+          fallbackCandidates.push(`https://drive.google.com/thumbnail?id=${fileId}&sz=w${targetSize}`);
+        }
+        for (let i = 0; i < extraQueue.length; i++) {
+          if (fallbackCandidates.indexOf(extraQueue[i]) === -1) {
+            fallbackCandidates.push(extraQueue[i]);
+          }
         }
 
         imgElement.dataset.fallbackStep = '0';
@@ -610,15 +769,10 @@
             return;
           }
 
-          const fileId = extractGoogleDriveId(originalUrl || '');
           const step = parseInt(imgElement.dataset.fallbackStep || '0', 10);
-
-          if (fileId && step === 0) {
-            imgElement.dataset.fallbackStep = '1';
-            imgElement.src = `https://lh3.googleusercontent.com/d/${fileId}`;
-          } else if (fileId && step === 1) {
-            imgElement.dataset.fallbackStep = '2';
-            imgElement.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w${targetSize}`;
+          if (step < fallbackCandidates.length) {
+            imgElement.dataset.fallbackStep = String(step + 1);
+            imgElement.src = fallbackCandidates[step];
           } else {
             imgElement.dataset.fallbackStep = 'done';
             imgElement.removeEventListener('error', onImageError);
@@ -628,6 +782,26 @@
 
         imgElement._fallbackHandler = onImageError;
         imgElement.addEventListener('error', onImageError);
+      }
+
+      // ตั้งค่าระบบสำรองให้โลโก้ส่วนหัวจาก GitHub ตั้งแต่เริ่มโหลดหน้า โดยไม่โหลดภาพซ้ำ
+      function setupInitialLogoFallback() {
+        const navLogoImg = document.getElementById('nav-logo-img');
+        if (!navLogoImg) return;
+
+        navLogoImg.dataset.primaryLogoUrl = GITHUB_LOGO_URL;
+        attachImageFallback(
+          navLogoImg,
+          '',
+          LOGO_FALLBACK_PLACEHOLDER,
+          DRIVE_IMAGE_SIZE_LOGO,
+          [GITHUB_LOGO_RAW_FALLBACK_URL]
+        );
+
+        // หากภาพโลโก้หลักโหลดล้มเหลวก่อนที่สคริปต์จะผูก listener เสร็จ ให้สลับไปใช้ภาพสำรองทันที
+        if (navLogoImg.complete && navLogoImg.naturalWidth === 0 && typeof navLogoImg._fallbackHandler === 'function') {
+          navLogoImg._fallbackHandler();
+        }
       }
 
       function createAutoIconSvgElement() {
@@ -716,7 +890,7 @@
           publicPageEl.classList.add('hidden');
           errorEl.classList.remove('hidden');
           if (errorMessage && errorMsgEl) {
-            errorMsgEl.textContent = errorMessage;
+            errorMsgEl.textContent = maskProtectedEmails(errorMessage);
           }
         } else if (state === 'ready') {
           loadingEl.classList.add('hidden');
@@ -796,7 +970,7 @@
         }
       }
 
-      // ตรวจสอบโครงสร้างและอายุของแคชใน localStorage ก่อนนำมาแสดงผล
+      // ตรวจสอบโครงสร้างและอายุของแคชใน localStorage ก่อนนำมาแสดงผล (พร้อมคัดกรองอีเมลสถาบันซ้ำ)
       function readCachedContent() {
         try {
           const raw = window.localStorage.getItem(CACHE_STORAGE_KEY);
@@ -825,9 +999,10 @@
             return null;
           }
 
+          const safeContent = sanitizeSiteConfigPayload(parsed.content);
           return {
-            content: parsed.content,
-            signature: JSON.stringify(parsed.content)
+            content: safeContent,
+            signature: JSON.stringify(safeContent)
           };
         } catch (err) {
           clearCachedContent();
@@ -838,10 +1013,11 @@
       function writeCachedContent(contentObj) {
         if (!isValidSiteConfig(contentObj)) return;
         try {
+          const safeContent = sanitizeSiteConfigPayload(contentObj);
           const envelope = {
             version: CACHE_SCHEMA_VERSION,
             savedAt: Date.now(),
-            content: contentObj
+            content: safeContent
           };
           window.localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(envelope));
         } catch (err) {
@@ -849,22 +1025,35 @@
         }
       }
 
-      // อัปเดต SEO Canonical / OG URL / OG Image ให้ตรงกับโดเมนและภาพหลักที่ใช้งานจริง
+      // สร้างหรืออัปเดตเมตาแท็ก SEO/OG เฉพาะเมื่อรันบนโดเมนจริง
+      function upsertHeadTag(tagName, id, attrs) {
+        let el = document.getElementById(id);
+        if (!el) {
+          el = document.createElement(tagName);
+          el.id = id;
+          document.head.appendChild(el);
+        }
+        const keys = Object.keys(attrs);
+        for (let i = 0; i < keys.length; i++) {
+          el.setAttribute(keys[i], attrs[keys[i]]);
+        }
+      }
+
+      // อัปเดต SEO Canonical / OG URL / OG Image ให้ตรงกับโดเมนและภาพหลักที่ใช้งานจริงหลังตรวจสอบความปลอดภัยแล้ว
       function syncDynamicSeoMetadata(heroImageUrl) {
         try {
           if (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-            const currentUrl = `${window.location.origin}${window.location.pathname}`;
-            const canonicalEl = document.getElementById('canonical-link');
-            const ogUrlEl = document.getElementById('og-url-meta');
-            if (canonicalEl) canonicalEl.setAttribute('href', currentUrl);
-            if (ogUrlEl) ogUrlEl.setAttribute('content', currentUrl);
+            const currentUrl = sanitizeUrl(`${window.location.origin}${window.location.pathname}`, { skipAllowlist: true });
+            if (currentUrl) {
+              upsertHeadTag('link', 'canonical-link', { rel: 'canonical', href: currentUrl });
+              upsertHeadTag('meta', 'og-url-meta', { property: 'og:url', content: currentUrl });
+            }
           }
 
-          if (heroImageUrl) {
-            const ogImgEl = document.getElementById('og-image-meta');
-            const twitterImgEl = document.getElementById('twitter-image-meta');
-            if (ogImgEl) ogImgEl.setAttribute('content', heroImageUrl);
-            if (twitterImgEl) twitterImgEl.setAttribute('content', heroImageUrl);
+          const safeHeroImageUrl = sanitizeUrl(heroImageUrl, { skipAllowlist: true });
+          if (safeHeroImageUrl) {
+            upsertHeadTag('meta', 'og-image-meta', { property: 'og:image', content: safeHeroImageUrl });
+            upsertHeadTag('meta', 'twitter-image-meta', { name: 'twitter:image', content: safeHeroImageUrl });
           }
         } catch (err) {
           // ข้ามหากไม่สามารถอัปเดตเมตาแท็กได้
@@ -875,7 +1064,8 @@
       function renderSiteContent(c, serializedSignature) {
         if (!isValidSiteConfig(c)) return;
 
-        const signature = typeof serializedSignature === 'string' ? serializedSignature : JSON.stringify(c);
+        const safeData = sanitizeSiteConfigPayload(c);
+        const signature = typeof serializedSignature === 'string' ? serializedSignature : JSON.stringify(safeData);
         if (hasRenderedContent && signature === lastRenderedSignature) {
           setViewState('ready');
           return;
@@ -883,23 +1073,43 @@
 
         // 1. Header & Nav
         const navLogoImg = document.getElementById('nav-logo-img');
-        const logoText = sanitizeText(c.logoText, 'School of Engineering');
+        const logoText = sanitizeText(safeData.logoText, 'School of Engineering');
         document.getElementById('nav-logo-text').textContent = logoText;
         navLogoImg.alt = `โลโก้ ${logoText}`;
 
-        if (c.logoUrl) {
-          const parsedLogoUrl = parseGoogleDriveUrl(c.logoUrl, DRIVE_IMAGE_SIZE_LOGO);
-          if (parsedLogoUrl) {
-            attachImageFallback(navLogoImg, c.logoUrl, LOGO_FALLBACK_PLACEHOLDER, DRIVE_IMAGE_SIZE_LOGO);
-            navLogoImg.src = parsedLogoUrl;
-          } else {
-            navLogoImg.src = LOGO_FALLBACK_PLACEHOLDER;
-          }
-        } else {
-          navLogoImg.src = LOGO_FALLBACK_PLACEHOLDER;
+        // ใช้โลโก้จาก safeData.logoUrl หากกำหนด URL ที่ถูกต้องไว้ มิฉะนั้นใช้โลโก้หลักจาก GitHub (Add-site/logo.png)
+        const parsedLogoUrl = safeData.logoUrl
+          ? parseGoogleDriveUrl(safeData.logoUrl, DRIVE_IMAGE_SIZE_LOGO)
+          : '';
+        const targetLogoUrl = parsedLogoUrl || GITHUB_LOGO_URL;
+        const logoFallbackChain = [];
+        if (targetLogoUrl !== GITHUB_LOGO_URL) {
+          logoFallbackChain.push(GITHUB_LOGO_URL);
+        }
+        if (targetLogoUrl !== GITHUB_LOGO_RAW_FALLBACK_URL) {
+          logoFallbackChain.push(GITHUB_LOGO_RAW_FALLBACK_URL);
         }
 
-        const navItems = Array.isArray(c.navMenuItems) ? c.navMenuItems : [];
+        const isSamePrimaryLogo = navLogoImg.dataset.primaryLogoUrl === targetLogoUrl;
+        const isLogoHealthy = !navLogoImg.complete || navLogoImg.naturalWidth > 0;
+        const isAlreadyUsingTargetLogo =
+          isSamePrimaryLogo &&
+          navLogoImg.dataset.fallbackStep !== 'done' &&
+          isLogoHealthy;
+
+        if (!isAlreadyUsingTargetLogo) {
+          navLogoImg.dataset.primaryLogoUrl = targetLogoUrl;
+          attachImageFallback(
+            navLogoImg,
+            parsedLogoUrl ? safeData.logoUrl : '',
+            LOGO_FALLBACK_PLACEHOLDER,
+            DRIVE_IMAGE_SIZE_LOGO,
+            logoFallbackChain
+          );
+          navLogoImg.src = targetLogoUrl;
+        }
+
+        const navItems = Array.isArray(safeData.navMenuItems) ? safeData.navMenuItems : [];
         const navDesktopContainer = document.getElementById('nav-dynamic-links');
         const navMobileContainer = document.getElementById('mobile-nav-links');
         const mobileToggleBtn = document.getElementById('mobile-menu-toggle');
@@ -925,7 +1135,7 @@
         }
 
         // 2. Hero Section
-        const heroTitleText = sanitizeText(c.heroBigTitle, 'TEXTBOOK');
+        const heroTitleText = sanitizeText(safeData.heroBigTitle, 'TEXTBOOK');
         const heroSvgTextEl = document.getElementById('hero-big-text-svg');
         const heroSvgEl = document.getElementById('hero-title-svg');
         const heroSrHeading = document.getElementById('hero-heading-sr');
@@ -934,18 +1144,18 @@
         if (heroSvgEl) heroSvgEl.setAttribute('aria-label', heroTitleText);
         if (heroSrHeading) heroSrHeading.textContent = heroTitleText;
 
-        document.getElementById('hero-subtext').textContent = sanitizeText(c.heroSubtext, '');
-        document.getElementById('hero-bottom-title').textContent = sanitizeText(c.heroBottomTitle, '');
-        document.getElementById('hero-desc-left').textContent = sanitizeText(c.heroDescLeft, '');
+        document.getElementById('hero-subtext').textContent = sanitizeText(safeData.heroSubtext, '');
+        document.getElementById('hero-bottom-title').textContent = sanitizeText(safeData.heroBottomTitle, '');
+        document.getElementById('hero-desc-left').textContent = sanitizeText(safeData.heroDescLeft, '');
 
         const heroImg = document.getElementById('hero-img');
-        heroImg.alt = sanitizeText(c.heroBottomTitle || heroTitleText, 'ภาพหลักแพลตฟอร์มตำรา');
+        heroImg.alt = sanitizeText(safeData.heroBottomTitle || heroTitleText, 'ภาพหลักแพลตฟอร์มตำรา');
         let resolvedHeroImgForSeo = '';
-        if (c.heroImgUrl) {
-          const parsedHeroImg = parseGoogleDriveUrl(c.heroImgUrl, DRIVE_IMAGE_SIZE_HERO);
+        if (safeData.heroImgUrl) {
+          const parsedHeroImg = parseGoogleDriveUrl(safeData.heroImgUrl, DRIVE_IMAGE_SIZE_HERO);
           if (parsedHeroImg) {
             resolvedHeroImgForSeo = parsedHeroImg;
-            attachImageFallback(heroImg, c.heroImgUrl, IMAGE_FALLBACK_PLACEHOLDER, DRIVE_IMAGE_SIZE_HERO);
+            attachImageFallback(heroImg, safeData.heroImgUrl, IMAGE_FALLBACK_PLACEHOLDER, DRIVE_IMAGE_SIZE_HERO);
             heroImg.src = parsedHeroImg;
           } else {
             heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
@@ -956,19 +1166,19 @@
         syncDynamicSeoMetadata(resolvedHeroImgForSeo);
 
         // 3. About Section
-        document.getElementById('about-title').textContent = sanitizeText(c.aboutTitle, '');
-        document.getElementById('about-subtitle').textContent = sanitizeText(c.aboutSubtitle, '');
-        document.getElementById('about-text-1').textContent = sanitizeText(c.aboutText1, '');
-        document.getElementById('about-text-2').textContent = sanitizeText(c.aboutText2, '');
+        document.getElementById('about-title').textContent = sanitizeText(safeData.aboutTitle, '');
+        document.getElementById('about-subtitle').textContent = sanitizeText(safeData.aboutSubtitle, '');
+        document.getElementById('about-text-1').textContent = sanitizeText(safeData.aboutText1, '');
+        document.getElementById('about-text-2').textContent = sanitizeText(safeData.aboutText2, '');
 
         // 4. Cards Section
-        document.getElementById('system-title').textContent = sanitizeText(c.systemTitle, '');
-        document.getElementById('system-subtitle').textContent = sanitizeText(c.systemSubtitle, '');
+        document.getElementById('system-title').textContent = sanitizeText(safeData.systemTitle, '');
+        document.getElementById('system-subtitle').textContent = sanitizeText(safeData.systemSubtitle, '');
 
         const cardsContainer = document.getElementById('cards-container');
         cardsContainer.textContent = '';
 
-        const systemCards = Array.isArray(c.systemCards) ? c.systemCards : [];
+        const systemCards = Array.isArray(safeData.systemCards) ? safeData.systemCards : [];
         systemCards.forEach(function (card) {
           const safeTitle = sanitizeText(card && card.title, 'ระบบบริการ');
           const safeDesc = sanitizeText(card && card.desc, '');
@@ -1039,7 +1249,7 @@
         });
 
         // 5. Footer Section
-        const footerCopyrightText = sanitizeText(c.footerCopyright, '');
+        const footerCopyrightText = sanitizeText(safeData.footerCopyright, '');
         const copyrightElem = document.getElementById('footer-copyright');
         if (footerCopyrightText) {
           copyrightElem.textContent = '';
@@ -1055,7 +1265,7 @@
           copyrightElem.appendChild(span2);
         }
 
-        const footerLinks = Array.isArray(c.footerLinks) ? c.footerLinks : [];
+        const footerLinks = Array.isArray(safeData.footerLinks) ? safeData.footerLinks : [];
         const mainFooter = document.getElementById('main-footer');
         const footerLinksContainer = document.getElementById('footer-links-container');
         footerLinksContainer.textContent = '';
@@ -1156,6 +1366,7 @@
         // ป้องกันการยิง request ซ้อนกันและป้องกันการโหลดซ้ำโดยไม่จำเป็น
         if (isFetchingData) return;
         if (hasLoadedData && !force && !isBackgroundRefresh) return;
+        if (isBackgroundRefresh && typeof navigator !== 'undefined' && navigator.onLine === false) return;
 
         isFetchingData = true;
         const retryBtn = document.getElementById('retry-load-btn');
@@ -1210,14 +1421,17 @@
           const { data, error } = await Promise.race([queryPromise, timeoutPromise]);
 
           if (error || !data || !isValidSiteConfig(data.content)) {
-            console.error('Error fetching site_config:', error ? error.message : 'Invalid or empty content');
+            console.error(
+              'Error fetching site_config:',
+              maskProtectedEmails(error ? String(error.message || 'Unknown error') : 'Invalid or empty content')
+            );
             if (!hasRenderedContent) {
               setViewState('error', 'ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ในขณะนี้ กรุณากดปุ่มลองใหม่อีกครั้ง');
             }
             return;
           }
 
-          const c = data.content;
+          const c = sanitizeSiteConfigPayload(data.content);
           const freshSignature = JSON.stringify(c);
 
           writeCachedContent(c);
@@ -1226,7 +1440,10 @@
           lastFetchCompletedAt = Date.now();
         } catch (err) {
           const isTimeout = err && (err.code === 'REQUEST_TIMEOUT' || err.name === 'AbortError');
-          console.error('Unexpected error loading data:', err && err.message ? err.message : 'Unknown error');
+          console.error(
+            'Unexpected error loading data:',
+            maskProtectedEmails(err && err.message ? String(err.message) : 'Unknown error')
+          );
           if (!hasRenderedContent) {
             setViewState(
               'error',
@@ -1248,6 +1465,7 @@
 
       // ตั้งค่าเริ่มต้นของ UI และ Event Listeners (ผูกครั้งเดียวเท่านั้น)
       syncDynamicSeoMetadata('');
+      setupInitialLogoFallback();
       setupMobileMenuToggle();
 
       // ผูก fitHeroSvgTitle กับ document.fonts.ready เพียงครั้งเดียวเมื่อเริ่มหน้า
@@ -1263,10 +1481,12 @@
         });
       }
 
-      // ดึงข้อมูลใหม่แบบพื้นหลังเมื่อผู้ใช้สลับกลับมาที่แท็บ โดยเว้นระยะขั้นต่ำป้องกันการยิงถี่
+      // ดึงข้อมูลใหม่แบบพื้นหลังเมื่อผู้ใช้สลับกลับมาที่แท็บ โดยเว้นระยะขั้นต่ำ 5 นาทีและตรวจสถานะออนไลน์ป้องกันการยิงถี่
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState !== 'visible') return;
+        if (!hasLoadedData || lastFetchCompletedAt === 0) return;
         if (isFetchingData) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
         if (Date.now() - lastFetchCompletedAt < VISIBILITY_REFRESH_MIN_INTERVAL_MS) return;
         loadDataFromSupabase({ isBackgroundRefresh: true });
       });
