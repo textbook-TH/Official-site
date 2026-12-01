@@ -5,34 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TEXTBOOK PLATFORM</title>
 
-  <!-- SEO & Open Graph Metadata -->
+  <!-- Favicon แบบ Inline SVG ป้องกัน 404 จาก /favicon.ico -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000000'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='900' fill='%23FFFFFF'%3EE%3C/text%3E%3C/svg%3E">
+
+  <!-- Referrer Policy ระดับเอกสาร (แนะนำให้ตั้ง Security Headers เพิ่มเติมที่ระดับโฮสต์ด้วย) -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- SEO & Open Graph Metadata (ปรับแก้ URL ด้านล่างให้ตรงกับโดเมนจริงเมื่อนำขึ้นโฮสต์) -->
   <meta name="description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
   <meta name="theme-color" content="#ECECEC">
+  <link id="canonical-link" rel="canonical" href="https://textbook-platform.local/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
   <meta property="og:site_name" content="TEXTBOOK PLATFORM">
+  <meta id="og-url-meta" property="og:url" content="https://textbook-platform.local/">
   <meta property="og:title" content="TEXTBOOK PLATFORM | School of Engineering">
   <meta property="og:description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
-  <meta name="twitter:card" content="summary">
+  <meta id="og-image-meta" property="og:image" content="https://textbook-platform.local/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TEXTBOOK PLATFORM | School of Engineering">
   <meta name="twitter:description" content="แพลตฟอร์มตำราและระบบบริการการศึกษา งานเทคโนโลยีการศึกษา คณะวิศวกรรมศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
+  <meta id="twitter-image-meta" name="twitter:image" content="https://textbook-platform.local/og-image.png">
 
-  <!-- Content Security Policy: จำกัดแหล่งสคริปต์ ฟอนต์ รูปภาพ และการเชื่อมต่อ API -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://dvzzpuorytdvdawolken.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <!--
+    Content Security Policy:
+    - จำกัด img-src เฉพาะโดเมนที่ใช้งานจริง (lh3.googleusercontent.com, *.googleusercontent.com, drive.google.com, Supabase)
+    - หมายเหตุสำหรับโฮสต์จริง (ข้อ 1 และ 2): เมื่อย้าย <script> ด้านล่างไปเป็นไฟล์แยก (เช่น app.js) หรือใช้ SHA-256 hash/nonce
+      ให้ลบ 'unsafe-inline' ออกจาก script-src และตั้ง Header ระดับโฮสต์เพิ่ม ได้แก่:
+      Content-Security-Policy (พร้อม frame-ancestors 'none'), X-Content-Type-Options: nosniff,
+      Referrer-Policy: strict-origin-when-cross-origin, และ Permissions-Policy
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com https://dvzzpuorytdvdawolken.supabase.co; connect-src 'self' https://dvzzpuorytdvdawolken.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <!-- Preconnect ไปยัง Supabase เพื่อให้เชื่อมต่อฐานข้อมูลได้เร็วขึ้นตั้งแต่เริ่มโหลดหน้า -->
   <link rel="dns-prefetch" href="https://dvzzpuorytdvdawolken.supabase.co">
   <link rel="preconnect" href="https://dvzzpuorytdvdawolken.supabase.co" crossorigin>
 
-  <!-- Google Fonts พร้อม Preconnect และ display=swap -->
+  <!-- Google Fonts พร้อม Preconnect, display=swap และตัดน้ำหนักฟอนต์ที่ไม่ได้ใช้งาน (300, 800) ออก -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;900&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- ปักเวอร์ชัน Supabase JS แบบระบุเวอร์ชันเต็มพร้อม Subresource Integrity (SRI) และใช้ defer เพื่อไม่ให้บล็อกการแสดงผลหน้าเว็บ -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous" defer></script>
+  <!-- ปักเวอร์ชัน Supabase JS แบบระบุเวอร์ชันเต็มพร้อม Subresource Integrity (SRI) และใช้ defer -->
+  <script id="supabase-sdk-script" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous" defer></script>
 
-  <!-- Production Compiled Tailwind Utility CSS (แทนที่ Tailwind Play CDN สำหรับใช้งานจริง) -->
+  <!-- Production Compiled Tailwind Utility CSS (คงรูปแบบ UI/UX และสีเดิม 100%) -->
   <style>
     /* --- Preflight Reset --- */
     *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
@@ -291,11 +308,19 @@
 
   <div class="max-w-[1400px] w-full mx-auto bg-[#F7F7F7] rounded-[32px] overflow-hidden shadow-2xl border border-white/80 flex flex-col justify-between">
 
+    <!-- แจ้งเตือนเฉพาะกรณีที่ผู้ใช้ปิดการใช้งาน JavaScript บนเบราว์เซอร์ -->
+    <noscript>
+      <div role="alert" class="px-6 md:px-10 py-4 bg-white border-b border-gray-200/60 text-center">
+        <p class="text-xs font-bold tracking-wider text-black">กรุณาเปิดใช้งาน JavaScript บนเบราว์เซอร์ของคุณ เพื่อโหลดข้อมูลและใช้งานแพลตฟอร์ม TEXTBOOK PLATFORM ได้อย่างสมบูรณ์</p>
+      </div>
+    </noscript>
+
     <!-- Semantic Header & Navigation Bar (Desktop คงรูปแบบเดิม 100% + เมนูแฮมเบอร์เกอร์สำหรับ iPad/มือถือ) -->
     <header class="border-b border-gray-200/50">
       <nav aria-label="เมนูนำทางหลัก" class="px-6 md:px-10 py-6 flex items-center justify-between">
         <div id="nav-logo" class="flex items-center gap-3 w-auto justify-start">
-          <img id="nav-logo-img" src="logo-A.png" alt="โลโก้คณะวิศวกรรมศาสตร์" referrerpolicy="no-referrer" class="w-8 h-8 md:w-9 md:h-9 object-cover rounded-full"/>
+          <!-- ใช้ภาพ SVG เริ่มต้นเพื่อป้องกัน 404 หากยังไม่มีไฟล์ logo-A.png บนโฮสต์ และจะโหลดจากฐานข้อมูล/สำรองเมื่อพร้อม -->
+          <img id="nav-logo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000000'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-size='22' font-weight='900' fill='%23FFFFFF'%3EE%3C/text%3E%3C/svg%3E" width="36" height="36" alt="โลโก้คณะวิศวกรรมศาสตร์" referrerpolicy="no-referrer" decoding="async" class="w-8 h-8 md:w-9 md:h-9 object-cover rounded-full"/>
           <span id="nav-logo-text" class="font-black text-lg md:text-xl tracking-wider text-black">School of Engineering</span>
         </div>
 
@@ -358,7 +383,8 @@
         </div>
         <p id="hero-subtext" class="text-xs uppercase tracking-[0.35em] font-bold text-gray-600 text-center my-3 md:my-2"></p>
         <div class="relative w-full max-w-xl mx-auto z-10 my-2">
-          <img id="hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23F9F9F9'/%3E%3C/svg%3E" alt="ภาพหลักแพลตฟอร์มตำรา" referrerpolicy="no-referrer" class="w-56 h-56 md:w-[360px] md:h-[360px] object-cover mx-auto rounded-full shadow-2xl border-4 border-white/90"/>
+          <!-- เพิ่ม width, height และ fetchpriority="high" เพื่อลด Layout Shift และเร่ง LCP -->
+          <img id="hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23F9F9F9'/%3E%3C/svg%3E" width="360" height="360" fetchpriority="high" decoding="async" alt="ภาพหลักแพลตฟอร์มตำรา" referrerpolicy="no-referrer" class="w-56 h-56 md:w-[360px] md:h-[360px] object-cover mx-auto rounded-full shadow-2xl border-4 border-white/90"/>
         </div>
         <div class="w-full max-w-3xl mx-auto text-center mt-6 z-10 px-4 space-y-2">
           <p id="hero-bottom-title" class="text-xs font-bold uppercase tracking-[0.25em] text-gray-800"></p>
@@ -408,20 +434,45 @@
       const SUPABASE_ANON_KEY = 'sb_publishable_TK-m_pMcUSnq9h2Lf1T3bQ_bUrSpd4H';
       let supabaseClient = null;
 
-      // คีย์สำหรับเก็บแคชข้อมูลหน้าหลักแบบ Stale-While-Revalidate เพื่อเข้าชมหน้าเว็บได้ทันทีโดยไม่ติดหน้าโหลด
+      // ข้อมูล CDN สำหรับโหลดสคริปต์ Supabase ใหม่กรณีโหลดครั้งแรกล้มเหลวและผู้ใช้กดปุ่ม "ลองใหม่อีกครั้ง"
+      const SUPABASE_SDK_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js';
+      const SUPABASE_SDK_SRI = 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok';
+
+      // ค่าตั้งเวลาสำหรับการดึงข้อมูล แคช และการรีเฟรชเมื่อกลับมาที่แท็บ
       const CACHE_STORAGE_KEY = 'textbook_platform_site_config_v1';
+      const CACHE_SCHEMA_VERSION = 1;
+      const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // อายุแคชสูงสุด 6 ชั่วโมง
+      const REQUEST_TIMEOUT_MS = 10000; // หมดเวลาการเชื่อมต่อ 10 วินาที
+      const SDK_RELOAD_TIMEOUT_MS = 10000; // หมดเวลาการโหลดไลบรารีใหม่ 10 วินาที
+      const VISIBILITY_REFRESH_MIN_INTERVAL_MS = 60 * 1000; // ช่วงเวลาขั้นต่ำ 60 วินาทีก่อนดึงข้อมูลใหม่เมื่อสลับแท็บกลับมา
+
+      // ขนาดรูปที่เหมาะสมตามตำแหน่งแสดงผลจริงสำหรับ Google Drive (ลดจาก =s1200)
+      const DRIVE_IMAGE_SIZE_LOGO = 128;
+      const DRIVE_IMAGE_SIZE_HERO = 720;
+      const DRIVE_IMAGE_SIZE_CARD = 512;
+
+      // โฮสต์ Google Drive ที่ตรวจสอบด้วย hostname โดยตรง
+      const GOOGLE_DRIVE_HOSTS = new Set(['drive.google.com', 'docs.google.com']);
+
+      // (ตัวเลือก) รายการ allowlist โดเมนลิงก์ภายนอก: หากระบุรายการในอาร์เรย์นี้ ระบบจะอนุญาตเฉพาะโดเมนที่กำหนด
+      // ค่าเริ่มต้นเป็นอาร์เรย์ว่างเพื่อไม่ให้บล็อกลิงก์ระบบเดิมที่ตั้งค่าไว้ในฐานข้อมูล
+      const ALLOWED_EXTERNAL_LINK_HOSTS = [];
 
       // ตัวแปรป้องกันการโหลดข้อมูลซ้ำ (Single-flight / Duplicate Fetch Guard)
       let isFetchingData = false;
       let hasLoadedData = false;
       let hasRenderedContent = false;
       let lastRenderedSignature = '';
+      let lastFetchCompletedAt = 0;
 
-      // ตัวตรวจจับและปิดบังข้อมูลอีเมลโดเมนสถาบันโดยไม่ระบุข้อความตรงในซอร์สโค้ด
-      const PROTECTED_AT_DOMAIN = atob('QGttaXRsLmFjLnRo');
+      // การปิดบังอีเมลโดเมนสถาบันระดับฝั่งหน้าเว็บ (UI Masking) โดยไม่ระบุข้อความโดเมนตรงในซอร์สโค้ด
+      // หมายเหตุ: การปิดบังฝั่งไคลเอนต์เป็นเพียงการพรางตาในหน้าแสดงผล ควรป้องกันข้อมูลส่วนบุคคลตั้งแต่ระดับฐานข้อมูล/RLS ร่วมด้วย
+      const PROTECTED_AT_DOMAIN = String.fromCharCode(64, 107, 109, 105, 116, 108, 46, 97, 99, 46, 116, 104);
       const PROTECTED_DOMAIN_CORE = PROTECTED_AT_DOMAIN.slice(1).replace(/\./g, '\\.');
-      const PROTECTED_EMAIL_REGEX = new RegExp(`[a-zA-Z0-9._%+-]*@${PROTECTED_DOMAIN_CORE}`, 'gi');
-      const PROTECTED_EMAIL_ENCODED_REGEX = new RegExp(`[a-zA-Z0-9._%+-]*%40${PROTECTED_DOMAIN_CORE}`, 'gi');
+      const PROTECTED_EMAIL_PATTERN = `[a-zA-Z0-9._%+-]*(?:@|%40|&#64;|&#x40;)${PROTECTED_DOMAIN_CORE}`;
+      // แยก Regex สำหรับ replace (มี flag g) และ test (ไม่มี flag g) เพื่อป้องกันปัญหา lastIndex ค้าง
+      const PROTECTED_EMAIL_REPLACE_REGEX = new RegExp(PROTECTED_EMAIL_PATTERN, 'gi');
+      const PROTECTED_EMAIL_TEST_REGEX = new RegExp(PROTECTED_EMAIL_PATTERN, 'i');
 
       // ภาพสำรองสุดท้าย (Inline SVG Placeholder) เพื่อป้องกันรูปเสียและป้องกัน onerror วนซ้ำ
       const IMAGE_FALLBACK_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F3F4F6'/%3E%3Cg fill='none' stroke='%239CA3AF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='140' y='95' width='120' height='90' rx='12'/%3E%3Ccircle cx='175' cy='125' r='10'/%3E%3Cpath d='M145 175l35-35 28 28 20-20 27 27'/%3E%3C/g%3E%3Ctext x='200' y='225' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%236B7280' letter-spacing='2'%3EIMAGE UNAVAILABLE%3C/text%3E%3C/svg%3E";
@@ -432,9 +483,21 @@
 
       function maskProtectedEmails(input) {
         if (typeof input !== 'string') return '';
-        return input
-          .replace(PROTECTED_EMAIL_REGEX, '[สงวนข้อมูลติดต่อ]')
-          .replace(PROTECTED_EMAIL_ENCODED_REGEX, '[สงวนข้อมูลติดต่อ]');
+        return input.replace(PROTECTED_EMAIL_REPLACE_REGEX, '[สงวนข้อมูลติดต่อ]');
+      }
+
+      function containsProtectedEmail(input) {
+        if (typeof input !== 'string' || !input) return false;
+        if (PROTECTED_EMAIL_TEST_REGEX.test(input)) return true;
+        try {
+          const decoded = decodeURIComponent(input);
+          if (decoded !== input && PROTECTED_EMAIL_TEST_REGEX.test(decoded)) {
+            return true;
+          }
+        } catch (err) {
+          // ข้ามหากสตริงมีการเข้ารหัสเปอร์เซ็นต์ไม่สมบูรณ์
+        }
+        return false;
       }
 
       function sanitizeText(value, defaultValue = '') {
@@ -443,7 +506,18 @@
         return cleaned.length > 0 ? cleaned : defaultValue;
       }
 
-      function sanitizeUrl(rawUrl) {
+      function isHostAllowedByAllowlist(hostname) {
+        if (!Array.isArray(ALLOWED_EXTERNAL_LINK_HOSTS) || ALLOWED_EXTERNAL_LINK_HOSTS.length === 0) {
+          return true;
+        }
+        const normalizedHost = String(hostname || '').toLowerCase();
+        return ALLOWED_EXTERNAL_LINK_HOSTS.some(function (allowed) {
+          const cleanAllowed = String(allowed || '').toLowerCase().trim();
+          return cleanAllowed && (normalizedHost === cleanAllowed || normalizedHost.endsWith('.' + cleanAllowed));
+        });
+      }
+
+      function sanitizeUrl(rawUrl, options) {
         if (typeof rawUrl !== 'string') return null;
         const trimmed = rawUrl.trim();
         if (!trimmed) return null;
@@ -453,9 +527,15 @@
           if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
             return null;
           }
-          if (PROTECTED_EMAIL_REGEX.test(parsed.href) || PROTECTED_EMAIL_ENCODED_REGEX.test(parsed.href)) {
-            PROTECTED_EMAIL_REGEX.lastIndex = 0;
-            PROTECTED_EMAIL_ENCODED_REGEX.lastIndex = 0;
+          // ป้องกัน URL ที่มีข้อมูลรับรองฝังอยู่
+          if (parsed.username || parsed.password) {
+            return null;
+          }
+          if (containsProtectedEmail(parsed.href)) {
+            return null;
+          }
+          const enforceAllowlist = !(options && options.skipAllowlist === true);
+          if (enforceAllowlist && !isHostAllowedByAllowlist(parsed.hostname)) {
             return null;
           }
           return parsed.href;
@@ -470,29 +550,53 @@
         return SAFE_TEXT_COLOR_REGEX.test(trimmed) ? trimmed : 'text-gray-700';
       }
 
-      function extractGoogleDriveId(url) {
-        if (typeof url !== 'string' || !url) return null;
-        const cleanUrl = url.trim();
-        const matches = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        return (matches && matches[1]) ? matches[1] : null;
+      // ตรวจสอบโดเมน Google Drive ด้วย hostname โดยตรงแทนการเช็ค includes()
+      function isGoogleDriveUrl(url) {
+        if (typeof url !== 'string' || !url) return false;
+        try {
+          const parsed = new URL(url.trim());
+          return GOOGLE_DRIVE_HOSTS.has(parsed.hostname.toLowerCase());
+        } catch (err) {
+          return false;
+        }
       }
 
-      function parseGoogleDriveUrl(url) {
-        const safeUrl = sanitizeUrl(url);
+      function extractGoogleDriveId(url) {
+        if (!isGoogleDriveUrl(url)) return null;
+        try {
+          const parsed = new URL(url.trim());
+          const pathMatch = parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+          if (pathMatch && pathMatch[1]) {
+            return pathMatch[1];
+          }
+          const idParam = parsed.searchParams.get('id');
+          if (idParam && /^[a-zA-Z0-9_-]+$/.test(idParam)) {
+            return idParam;
+          }
+        } catch (err) {
+          return null;
+        }
+        return null;
+      }
+
+      function parseGoogleDriveUrl(url, maxSize) {
+        const safeUrl = sanitizeUrl(url, { skipAllowlist: true });
         if (!safeUrl) return '';
-        if (safeUrl.includes('drive.google.com') || safeUrl.includes('docs.google.com')) {
+        const targetSize = typeof maxSize === 'number' && maxSize > 0 ? Math.round(maxSize) : DRIVE_IMAGE_SIZE_CARD;
+        if (isGoogleDriveUrl(safeUrl)) {
           const fileId = extractGoogleDriveId(safeUrl);
           if (fileId) {
-            return `https://lh3.googleusercontent.com/d/${fileId}=s1200`;
+            return `https://lh3.googleusercontent.com/d/${fileId}=s${targetSize}`;
           }
         }
         return safeUrl;
       }
 
       // ป้องกันการผูก error listener ซ้ำซ้อนเมื่ออัปเดต src รูปภาพใหม่
-      function attachImageFallback(imgElement, originalUrl, fallbackPlaceholder) {
+      function attachImageFallback(imgElement, originalUrl, fallbackPlaceholder, maxSize) {
         if (!imgElement) return;
         const placeholder = fallbackPlaceholder || IMAGE_FALLBACK_PLACEHOLDER;
+        const targetSize = typeof maxSize === 'number' && maxSize > 0 ? Math.round(maxSize) : DRIVE_IMAGE_SIZE_CARD;
 
         if (typeof imgElement._fallbackHandler === 'function') {
           imgElement.removeEventListener('error', imgElement._fallbackHandler);
@@ -514,7 +618,7 @@
             imgElement.src = `https://lh3.googleusercontent.com/d/${fileId}`;
           } else if (fileId && step === 1) {
             imgElement.dataset.fallbackStep = '2';
-            imgElement.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`;
+            imgElement.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w${targetSize}`;
           } else {
             imgElement.dataset.fallbackStep = 'done';
             imgElement.removeEventListener('error', onImageError);
@@ -545,27 +649,43 @@
         return svg;
       }
 
+      function createNewTabSrText() {
+        const srSpan = document.createElement('span');
+        srSpan.className = 'sr-only';
+        srSpan.textContent = ' (เปิดในแท็บใหม่)';
+        return srSpan;
+      }
+
+      // สร้างรายการเมนูอย่างปลอดภัย: หาก URL ไม่ผ่านการตรวจ ใช้ <span> แทนลิงก์ href="#"
       function createSafeMenuLink(item, extraClass) {
         const label = sanitizeText(item && item.label, 'ลิงก์ภายนอก');
         const safeHref = sanitizeUrl(item && item.url);
-        const linkEl = document.createElement('a');
-        linkEl.className = extraClass || 'flex items-center gap-1.5 hover:text-black transition';
+        const baseClass = extraClass || 'flex items-center gap-1.5 hover:text-black transition';
 
         if (safeHref) {
+          const linkEl = document.createElement('a');
+          linkEl.className = baseClass;
           linkEl.href = safeHref;
           linkEl.target = '_blank';
           linkEl.rel = 'noopener noreferrer';
-        } else {
-          linkEl.href = '#';
-          linkEl.setAttribute('aria-disabled', 'true');
-          linkEl.classList.add('opacity-60', 'pointer-events-none');
+          linkEl.appendChild(createAutoIconSvgElement());
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = label;
+          linkEl.appendChild(textSpan);
+          linkEl.appendChild(createNewTabSrText());
+          return linkEl;
         }
 
-        linkEl.appendChild(createAutoIconSvgElement());
+        const disabledEl = document.createElement('span');
+        disabledEl.className = `${baseClass} opacity-60 pointer-events-none`;
+        disabledEl.setAttribute('aria-disabled', 'true');
+        disabledEl.appendChild(createAutoIconSvgElement());
+
         const textSpan = document.createElement('span');
         textSpan.textContent = label;
-        linkEl.appendChild(textSpan);
-        return linkEl;
+        disabledEl.appendChild(textSpan);
+        return disabledEl;
       }
 
       function fitHeroSvgTitle() {
@@ -624,32 +744,136 @@
         });
       }
 
+      // ตรวจสอบโครงสร้างข้อมูล site_config.content ก่อนนำไปใช้แสดงผลหรือบันทึกแคช
+      function isValidSiteConfig(obj) {
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+          return false;
+        }
+
+        const stringKeys = [
+          'logoText', 'logoUrl', 'heroBigTitle', 'heroSubtext', 'heroBottomTitle',
+          'heroDescLeft', 'heroImgUrl', 'aboutTitle', 'aboutSubtitle',
+          'aboutText1', 'aboutText2', 'systemTitle', 'systemSubtitle', 'footerCopyright'
+        ];
+        const arrayKeys = ['navMenuItems', 'systemCards', 'footerLinks'];
+
+        let hasExpectedKey = false;
+
+        for (let i = 0; i < stringKeys.length; i++) {
+          const key = stringKeys[i];
+          if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            hasExpectedKey = true;
+            const val = obj[key];
+            if (val !== null && val !== undefined && typeof val !== 'string') {
+              return false;
+            }
+          }
+        }
+
+        for (let i = 0; i < arrayKeys.length; i++) {
+          const key = arrayKeys[i];
+          if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            hasExpectedKey = true;
+            const list = obj[key];
+            if (list !== null && list !== undefined) {
+              if (!Array.isArray(list)) return false;
+              const allPlainObjects = list.every(function (entry) {
+                return entry && typeof entry === 'object' && !Array.isArray(entry);
+              });
+              if (!allPlainObjects) return false;
+            }
+          }
+        }
+
+        return hasExpectedKey;
+      }
+
+      function clearCachedContent() {
+        try {
+          window.localStorage.removeItem(CACHE_STORAGE_KEY);
+        } catch (err) {
+          // ข้ามหากเบราว์เซอร์จำกัด localStorage
+        }
+      }
+
+      // ตรวจสอบโครงสร้างและอายุของแคชใน localStorage ก่อนนำมาแสดงผล
       function readCachedContent() {
         try {
           const raw = window.localStorage.getItem(CACHE_STORAGE_KEY);
           if (!raw) return null;
+
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-            return { content: parsed, signature: raw };
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            clearCachedContent();
+            return null;
           }
+
+          const isEnvelopeValid =
+            parsed.version === CACHE_SCHEMA_VERSION &&
+            typeof parsed.savedAt === 'number' &&
+            Number.isFinite(parsed.savedAt) &&
+            isValidSiteConfig(parsed.content);
+
+          if (!isEnvelopeValid) {
+            clearCachedContent();
+            return null;
+          }
+
+          const ageMs = Date.now() - parsed.savedAt;
+          if (ageMs < 0 || ageMs > CACHE_TTL_MS) {
+            clearCachedContent();
+            return null;
+          }
+
+          return {
+            content: parsed.content,
+            signature: JSON.stringify(parsed.content)
+          };
         } catch (err) {
-          // ข้ามการใช้แคชหากเบราว์เซอร์จำกัด localStorage หรือข้อมูลไม่สมบูรณ์
+          clearCachedContent();
+          return null;
         }
-        return null;
       }
 
-      function writeCachedContent(contentObj, serialized) {
+      function writeCachedContent(contentObj) {
+        if (!isValidSiteConfig(contentObj)) return;
         try {
-          const payload = typeof serialized === 'string' ? serialized : JSON.stringify(contentObj);
-          window.localStorage.setItem(CACHE_STORAGE_KEY, payload);
+          const envelope = {
+            version: CACHE_SCHEMA_VERSION,
+            savedAt: Date.now(),
+            content: contentObj
+          };
+          window.localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(envelope));
         } catch (err) {
           // ข้ามการบันทึกแคชหากพื้นที่เต็มหรืออยู่ในโหมดไม่ระบุตัวตน
         }
       }
 
+      // อัปเดต SEO Canonical / OG URL / OG Image ให้ตรงกับโดเมนและภาพหลักที่ใช้งานจริง
+      function syncDynamicSeoMetadata(heroImageUrl) {
+        try {
+          if (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+            const currentUrl = `${window.location.origin}${window.location.pathname}`;
+            const canonicalEl = document.getElementById('canonical-link');
+            const ogUrlEl = document.getElementById('og-url-meta');
+            if (canonicalEl) canonicalEl.setAttribute('href', currentUrl);
+            if (ogUrlEl) ogUrlEl.setAttribute('content', currentUrl);
+          }
+
+          if (heroImageUrl) {
+            const ogImgEl = document.getElementById('og-image-meta');
+            const twitterImgEl = document.getElementById('twitter-image-meta');
+            if (ogImgEl) ogImgEl.setAttribute('content', heroImageUrl);
+            if (twitterImgEl) twitterImgEl.setAttribute('content', heroImageUrl);
+          }
+        } catch (err) {
+          // ข้ามหากไม่สามารถอัปเดตเมตาแท็กได้
+        }
+      }
+
       // แสดงผลเนื้อหาหน้าเว็บไซต์ทั้งหมดจากอ็อบเจกต์ content (คงโครงสร้างและคลาสเดิม 100%)
       function renderSiteContent(c, serializedSignature) {
-        if (!c || typeof c !== 'object') return;
+        if (!isValidSiteConfig(c)) return;
 
         const signature = typeof serializedSignature === 'string' ? serializedSignature : JSON.stringify(c);
         if (hasRenderedContent && signature === lastRenderedSignature) {
@@ -664,11 +888,15 @@
         navLogoImg.alt = `โลโก้ ${logoText}`;
 
         if (c.logoUrl) {
-          const parsedLogoUrl = parseGoogleDriveUrl(c.logoUrl);
+          const parsedLogoUrl = parseGoogleDriveUrl(c.logoUrl, DRIVE_IMAGE_SIZE_LOGO);
           if (parsedLogoUrl) {
-            attachImageFallback(navLogoImg, c.logoUrl, LOGO_FALLBACK_PLACEHOLDER);
+            attachImageFallback(navLogoImg, c.logoUrl, LOGO_FALLBACK_PLACEHOLDER, DRIVE_IMAGE_SIZE_LOGO);
             navLogoImg.src = parsedLogoUrl;
+          } else {
+            navLogoImg.src = LOGO_FALLBACK_PLACEHOLDER;
           }
+        } else {
+          navLogoImg.src = LOGO_FALLBACK_PLACEHOLDER;
         }
 
         const navItems = Array.isArray(c.navMenuItems) ? c.navMenuItems : [];
@@ -712,10 +940,12 @@
 
         const heroImg = document.getElementById('hero-img');
         heroImg.alt = sanitizeText(c.heroBottomTitle || heroTitleText, 'ภาพหลักแพลตฟอร์มตำรา');
+        let resolvedHeroImgForSeo = '';
         if (c.heroImgUrl) {
-          const parsedHeroImg = parseGoogleDriveUrl(c.heroImgUrl);
+          const parsedHeroImg = parseGoogleDriveUrl(c.heroImgUrl, DRIVE_IMAGE_SIZE_HERO);
           if (parsedHeroImg) {
-            attachImageFallback(heroImg, c.heroImgUrl, IMAGE_FALLBACK_PLACEHOLDER);
+            resolvedHeroImgForSeo = parsedHeroImg;
+            attachImageFallback(heroImg, c.heroImgUrl, IMAGE_FALLBACK_PLACEHOLDER, DRIVE_IMAGE_SIZE_HERO);
             heroImg.src = parsedHeroImg;
           } else {
             heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
@@ -723,6 +953,7 @@
         } else {
           heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
         }
+        syncDynamicSeoMetadata(resolvedHeroImgForSeo);
 
         // 3. About Section
         document.getElementById('about-title').textContent = sanitizeText(c.aboutTitle, '');
@@ -744,7 +975,7 @@
           const safeIconText = sanitizeText(card && card.iconText, 'SYSTEM');
           const safeIconColor = sanitizeIconColor(card && card.iconColor);
           const safeCardLink = sanitizeUrl(card && card.link);
-          const parsedImg = parseGoogleDriveUrl(card && card.imageUrl);
+          const parsedImg = parseGoogleDriveUrl(card && card.imageUrl, DRIVE_IMAGE_SIZE_CARD);
 
           const cardEl = document.createElement('article');
           cardEl.className = 'bg-white rounded-[28px] p-6 flex flex-col justify-between card-shadow border border-gray-100 group hover:-translate-y-1.5 transition duration-300';
@@ -767,10 +998,13 @@
           if (parsedImg) {
             const imgEl = document.createElement('img');
             imgEl.alt = safeTitle;
+            imgEl.width = 400;
+            imgEl.height = 208;
             imgEl.referrerPolicy = 'no-referrer';
             imgEl.loading = 'lazy';
+            imgEl.decoding = 'async';
             imgEl.className = 'w-full h-full object-cover group-hover:scale-105 transition duration-500';
-            attachImageFallback(imgEl, card.imageUrl, IMAGE_FALLBACK_PLACEHOLDER);
+            attachImageFallback(imgEl, card.imageUrl, IMAGE_FALLBACK_PLACEHOLDER, DRIVE_IMAGE_SIZE_CARD);
             imgEl.src = parsedImg;
             mediaWrapper.appendChild(imgEl);
           } else {
@@ -780,23 +1014,27 @@
             mediaWrapper.appendChild(iconSpan);
           }
 
-          const actionLink = document.createElement('a');
-          actionLink.className = 'w-full py-2.5 bg-black text-white rounded-full text-xs font-bold tracking-widest uppercase text-center hover:bg-gray-800 transition focus-visible:outline-none focus-visible:ring-2';
-          actionLink.textContent = 'EXPLORE →';
-
+          let actionEl;
           if (safeCardLink) {
-            actionLink.href = safeCardLink;
-            actionLink.target = '_blank';
-            actionLink.rel = 'noopener noreferrer';
+            actionEl = document.createElement('a');
+            actionEl.className = 'w-full py-2.5 bg-black text-white rounded-full text-xs font-bold tracking-widest uppercase text-center hover:bg-gray-800 transition focus-visible:outline-none focus-visible:ring-2';
+            actionEl.href = safeCardLink;
+            actionEl.target = '_blank';
+            actionEl.rel = 'noopener noreferrer';
+            actionEl.setAttribute('aria-label', `${safeTitle} - EXPLORE (เปิดในแท็บใหม่)`);
+            actionEl.textContent = 'EXPLORE →';
+            actionEl.appendChild(createNewTabSrText());
           } else {
-            actionLink.href = '#';
-            actionLink.setAttribute('aria-disabled', 'true');
-            actionLink.classList.add('opacity-60', 'pointer-events-none');
+            // ลิงก์ที่ไม่ผ่านการตรวจ ใช้ <span> แทน <a href="#"> เพื่อไม่ให้กดแล้วเด้งขึ้นด้านบนสุด
+            actionEl = document.createElement('span');
+            actionEl.className = 'w-full py-2.5 bg-black text-white rounded-full text-xs font-bold tracking-widest uppercase text-center opacity-60 pointer-events-none';
+            actionEl.setAttribute('aria-disabled', 'true');
+            actionEl.textContent = 'EXPLORE →';
           }
 
           cardEl.appendChild(headerDiv);
           cardEl.appendChild(mediaWrapper);
-          cardEl.appendChild(actionLink);
+          cardEl.appendChild(actionEl);
           cardsContainer.appendChild(cardEl);
         });
 
@@ -847,11 +1085,51 @@
         hasRenderedContent = true;
         lastRenderedSignature = signature;
         setViewState('ready');
-
         fitHeroSvgTitle();
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(fitHeroSvgTitle).catch(function () {});
+      }
+
+      // โหลดสคริปต์ไลบรารี Supabase ใหม่อีกครั้งเมื่อการโหลดตอนเริ่มต้นล้มเหลว (ทำให้ปุ่ม "ลองใหม่อีกครั้ง" ใช้งานได้จริง)
+      function ensureSupabaseLibraryLoaded() {
+        if (typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function') {
+          return Promise.resolve(true);
         }
+
+        return new Promise(function (resolve) {
+          let settled = false;
+          const finish = function (ok) {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timerId);
+            resolve(ok);
+          };
+
+          const existingRetryScript = document.getElementById('supabase-sdk-retry-script');
+          if (existingRetryScript && existingRetryScript.parentNode) {
+            existingRetryScript.parentNode.removeChild(existingRetryScript);
+          }
+
+          const scriptEl = document.createElement('script');
+          scriptEl.id = 'supabase-sdk-retry-script';
+          scriptEl.src = SUPABASE_SDK_URL;
+          scriptEl.integrity = SUPABASE_SDK_SRI;
+          scriptEl.crossOrigin = 'anonymous';
+          scriptEl.async = true;
+
+          const timerId = window.setTimeout(function () {
+            finish(false);
+          }, SDK_RELOAD_TIMEOUT_MS);
+
+          scriptEl.addEventListener('load', function () {
+            const isReady = typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function';
+            finish(isReady);
+          }, { once: true });
+
+          scriptEl.addEventListener('error', function () {
+            finish(false);
+          }, { once: true });
+
+          document.head.appendChild(scriptEl);
+        });
       }
 
       function initSupabaseClient() {
@@ -870,12 +1148,32 @@
         return supabaseClient;
       }
 
-      async function loadDataFromSupabase() {
-        if (isFetchingData || hasLoadedData) return;
+      async function loadDataFromSupabase(options) {
+        const opts = options || {};
+        const force = opts.force === true;
+        const isBackgroundRefresh = opts.isBackgroundRefresh === true;
+
+        // ป้องกันการยิง request ซ้อนกันและป้องกันการโหลดซ้ำโดยไม่จำเป็น
+        if (isFetchingData) return;
+        if (hasLoadedData && !force && !isBackgroundRefresh) return;
+
         isFetchingData = true;
+        const retryBtn = document.getElementById('retry-load-btn');
+        if (retryBtn) {
+          retryBtn.disabled = true;
+        }
+
+        let timeoutId = null;
 
         try {
-          const client = initSupabaseClient();
+          let client = initSupabaseClient();
+          if (!client && force) {
+            const loaded = await ensureSupabaseLibraryLoaded();
+            if (loaded) {
+              client = initSupabaseClient();
+            }
+          }
+
           if (!client) {
             if (!hasRenderedContent) {
               setViewState('error', 'ไม่สามารถโหลดไลบรารีเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง');
@@ -883,15 +1181,36 @@
             return;
           }
 
-          // คงโครงสร้างการ Query ตาราง site_config และคอลัมน์ content เดิม 100%
-          const { data, error } = await client
+          // เพิ่ม Timeout พร้อม AbortController สำหรับ request ไปยัง Supabase
+          const controller = typeof AbortController === 'function' ? new AbortController() : null;
+
+          let query = client
             .from('site_config')
             .select('content')
-            .eq('id', 1)
-            .single();
+            .eq('id', 1);
 
-          if (error || !data || typeof data.content !== 'object' || data.content === null) {
-            console.error('Error fetching site_config:', error ? error.message : 'Empty content');
+          if (controller && typeof query.abortSignal === 'function') {
+            query = query.abortSignal(controller.signal);
+          }
+
+          // คงโครงสร้างการ Query ตาราง site_config และคอลัมน์ content เดิม 100%
+          // แปลง PostgrestBuilder (thenable) เป็น native Promise ก่อนเรียก .catch() เพื่อป้องกันข้อผิดพลาด queryPromise.catch is not a function และไม่ยิง query ซ้ำ
+          const queryPromise = Promise.resolve(query.single());
+          queryPromise.catch(function () {});
+
+          const timeoutPromise = new Promise(function (_, reject) {
+            timeoutId = window.setTimeout(function () {
+              if (controller) controller.abort();
+              const timeoutErr = new Error('REQUEST_TIMEOUT');
+              timeoutErr.code = 'REQUEST_TIMEOUT';
+              reject(timeoutErr);
+            }, REQUEST_TIMEOUT_MS);
+          });
+
+          const { data, error } = await Promise.race([queryPromise, timeoutPromise]);
+
+          if (error || !data || !isValidSiteConfig(data.content)) {
+            console.error('Error fetching site_config:', error ? error.message : 'Invalid or empty content');
             if (!hasRenderedContent) {
               setViewState('error', 'ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ในขณะนี้ กรุณากดปุ่มลองใหม่อีกครั้ง');
             }
@@ -901,33 +1220,58 @@
           const c = data.content;
           const freshSignature = JSON.stringify(c);
 
-          writeCachedContent(c, freshSignature);
+          writeCachedContent(c);
           renderSiteContent(c, freshSignature);
           hasLoadedData = true;
+          lastFetchCompletedAt = Date.now();
         } catch (err) {
+          const isTimeout = err && (err.code === 'REQUEST_TIMEOUT' || err.name === 'AbortError');
           console.error('Unexpected error loading data:', err && err.message ? err.message : 'Unknown error');
           if (!hasRenderedContent) {
-            setViewState('error', 'เกิดข้อผิดพลาดที่ไม่คาดคิดระหว่างโหลดข้อมูล กรุณากดลองใหม่อีกครั้ง');
+            setViewState(
+              'error',
+              isTimeout
+                ? 'การเชื่อมต่อฐานข้อมูลใช้เวลานานเกินกำหนด กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง'
+                : 'เกิดข้อผิดพลาดที่ไม่คาดคิดระหว่างโหลดข้อมูล กรุณากดลองใหม่อีกครั้ง'
+            );
           }
         } finally {
+          if (timeoutId !== null) {
+            window.clearTimeout(timeoutId);
+          }
           isFetchingData = false;
+          if (retryBtn) {
+            retryBtn.disabled = false;
+          }
         }
       }
 
-      const initialLogoImg = document.getElementById('nav-logo-img');
-      if (initialLogoImg) {
-        attachImageFallback(initialLogoImg, 'logo-A.png', LOGO_FALLBACK_PLACEHOLDER);
+      // ตั้งค่าเริ่มต้นของ UI และ Event Listeners (ผูกครั้งเดียวเท่านั้น)
+      syncDynamicSeoMetadata('');
+      setupMobileMenuToggle();
+
+      // ผูก fitHeroSvgTitle กับ document.fonts.ready เพียงครั้งเดียวเมื่อเริ่มหน้า
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitHeroSvgTitle).catch(function () {});
       }
 
-      setupMobileMenuToggle();
+      // ปุ่ม "ลองใหม่อีกครั้ง" จะพยายามโหลดไลบรารี Supabase ใหม่หากจำเป็นแล้วดึงข้อมูลซ้ำ
       const retryBtn = document.getElementById('retry-load-btn');
       if (retryBtn) {
         retryBtn.addEventListener('click', function () {
-          loadDataFromSupabase();
+          loadDataFromSupabase({ force: true });
         });
       }
 
-      // หากมีข้อมูลแคชล่าสุดในเครื่อง ให้แสดงเนื้อหาเต็มทันทีตั้งแต่เฟรมแรกโดยไม่รอสคริปต์ภายนอก
+      // ดึงข้อมูลใหม่แบบพื้นหลังเมื่อผู้ใช้สลับกลับมาที่แท็บ โดยเว้นระยะขั้นต่ำป้องกันการยิงถี่
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') return;
+        if (isFetchingData) return;
+        if (Date.now() - lastFetchCompletedAt < VISIBILITY_REFRESH_MIN_INTERVAL_MS) return;
+        loadDataFromSupabase({ isBackgroundRefresh: true });
+      });
+
+      // หากมีข้อมูลแคชที่ผ่านการตรวจโครงสร้างและยังไม่หมดอายุ ให้แสดงผลทันทีตั้งแต่เฟรมแรก
       const cached = readCachedContent();
       if (cached) {
         renderSiteContent(cached.content, cached.signature);
@@ -937,7 +1281,9 @@
 
       // ดึงข้อมูลล่าสุดจาก Supabase แบบพื้นหลังเพียงครั้งเดียวหลังสคริปต์แบบ defer พร้อมทำงาน
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loadDataFromSupabase, { once: true });
+        document.addEventListener('DOMContentLoaded', function () {
+          loadDataFromSupabase();
+        }, { once: true });
       } else {
         loadDataFromSupabase();
       }
