@@ -20,13 +20,17 @@
   <!-- Content Security Policy: จำกัดแหล่งสคริปต์ ฟอนต์ รูปภาพ และการเชื่อมต่อ API -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://dvzzpuorytdvdawolken.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
 
+  <!-- Preconnect ไปยัง Supabase เพื่อให้เชื่อมต่อฐานข้อมูลได้เร็วขึ้นตั้งแต่เริ่มโหลดหน้า -->
+  <link rel="dns-prefetch" href="https://dvzzpuorytdvdawolken.supabase.co">
+  <link rel="preconnect" href="https://dvzzpuorytdvdawolken.supabase.co" crossorigin>
+
   <!-- Google Fonts พร้อม Preconnect และ display=swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- ปักเวอร์ชัน Supabase JS แบบระบุเวอร์ชันเต็มพร้อม Subresource Integrity (SRI) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>
+  <!-- ปักเวอร์ชัน Supabase JS แบบระบุเวอร์ชันเต็มพร้อม Subresource Integrity (SRI) และใช้ defer เพื่อไม่ให้บล็อกการแสดงผลหน้าเว็บ -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous" defer></script>
 
   <!-- Production Compiled Tailwind Utility CSS (แทนที่ Tailwind Play CDN สำหรับใช้งานจริง) -->
   <style>
@@ -287,7 +291,7 @@
 
   <div class="max-w-[1400px] w-full mx-auto bg-[#F7F7F7] rounded-[32px] overflow-hidden shadow-2xl border border-white/80 flex flex-col justify-between">
 
-    <!-- Semantic Header & Navigation Bar (Desktop คงรูปแบบเดิม 100% + เพิ่มเมนูแฮมเบอร์เกอร์สำหรับ iPad/มือถือ) -->
+    <!-- Semantic Header & Navigation Bar (Desktop คงรูปแบบเดิม 100% + เมนูแฮมเบอร์เกอร์สำหรับ iPad/มือถือ) -->
     <header class="border-b border-gray-200/50">
       <nav aria-label="เมนูนำทางหลัก" class="px-6 md:px-10 py-6 flex items-center justify-between">
         <div id="nav-logo" class="flex items-center gap-3 w-auto justify-start">
@@ -298,7 +302,7 @@
         <!-- ลิงก์เมนูสำหรับหน้าจอใหญ่ (xl ขึ้นไป) คงรูปแบบเดิม 100% -->
         <div id="nav-dynamic-links" class="hidden xl:flex items-center gap-8 text-xs font-bold tracking-widest uppercase text-gray-600"></div>
 
-        <!-- ปุ่มแฮมเบอร์เกอร์สำหรับ iPad / มือถือ (แสดงเฉพาะหน้าจอเล็กกว่า xl และมีเมนูให้เปิด) -->
+        <!-- ปุ่มแฮมเบอร์เกอร์สำหรับ iPad / มือถือ -->
         <button
           id="mobile-menu-toggle"
           type="button"
@@ -321,14 +325,14 @@
       </div>
     </header>
 
-    <!-- Loading State (แสดงระหว่างรอโหลดข้อมูลจาก Supabase) -->
-    <div id="loading-state" role="status" aria-live="polite" class="px-6 md:px-16 py-16 flex flex-col items-center justify-center space-y-4">
+    <!-- Loading State (ซ่อนไว้ตั้งแต่เริ่มต้นเพื่อให้หน้าเว็บไซต์แสดงผลทันทีโดยไม่ติดหน้าโหลด) -->
+    <div id="loading-state" role="status" aria-live="polite" class="hidden px-6 md:px-16 py-16 flex flex-col items-center justify-center space-y-4">
       <div class="w-40 h-4 bg-gray-200 rounded-full animate-pulse"></div>
       <div class="w-56 h-56 rounded-full bg-gray-200 animate-pulse my-4"></div>
       <p class="text-xs font-bold tracking-widest uppercase text-gray-600">กำลังโหลดข้อมูลแพลตฟอร์ม...</p>
     </div>
 
-    <!-- Error State (แสดงเมื่อโหลดข้อมูลจาก Supabase หรือ CDN ไม่สำเร็จ) -->
+    <!-- Error State (แสดงเมื่อโหลดข้อมูลจาก Supabase หรือ CDN ไม่สำเร็จและไม่มีข้อมูลแคช) -->
     <div id="error-state" role="alert" class="hidden px-6 md:px-16 py-16 flex flex-col items-center justify-center text-center space-y-4 max-w-xl mx-auto">
       <div class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-black card-shadow">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -342,8 +346,8 @@
       </button>
     </div>
 
-    <!-- Semantic Main Content (โครงสร้าง สี และรูปแบบคงเดิม 100%) -->
-    <main id="public-page" class="hidden space-y-12 md:space-y-16 pb-12">
+    <!-- Semantic Main Content (แสดงทันทีตั้งแต่เปิดหน้าเว็บ โดยคงโครงสร้าง สี และรูปแบบเดิม 100%) -->
+    <main id="public-page" class="space-y-12 md:space-y-16 pb-12">
       <!-- HERO SECTION -->
       <section aria-labelledby="hero-heading-sr" class="relative pt-16 md:pt-28 pb-6 px-3 md:px-8 flex flex-col items-center justify-center overflow-hidden">
         <h1 id="hero-heading-sr" class="sr-only">TEXTBOOK</h1>
@@ -404,9 +408,14 @@
       const SUPABASE_ANON_KEY = 'sb_publishable_TK-m_pMcUSnq9h2Lf1T3bQ_bUrSpd4H';
       let supabaseClient = null;
 
+      // คีย์สำหรับเก็บแคชข้อมูลหน้าหลักแบบ Stale-While-Revalidate เพื่อเข้าชมหน้าเว็บได้ทันทีโดยไม่ติดหน้าโหลด
+      const CACHE_STORAGE_KEY = 'textbook_platform_site_config_v1';
+
       // ตัวแปรป้องกันการโหลดข้อมูลซ้ำ (Single-flight / Duplicate Fetch Guard)
       let isFetchingData = false;
       let hasLoadedData = false;
+      let hasRenderedContent = false;
+      let lastRenderedSignature = '';
 
       // ตัวตรวจจับและปิดบังข้อมูลอีเมลโดเมนสถาบันโดยไม่ระบุข้อความตรงในซอร์สโค้ด
       const PROTECTED_AT_DOMAIN = atob('QGttaXRsLmFjLnRo');
@@ -418,12 +427,9 @@
       const IMAGE_FALLBACK_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F3F4F6'/%3E%3Cg fill='none' stroke='%239CA3AF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='140' y='95' width='120' height='90' rx='12'/%3E%3Ccircle cx='175' cy='125' r='10'/%3E%3Cpath d='M145 175l35-35 28 28 20-20 27 27'/%3E%3C/g%3E%3Ctext x='200' y='225' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%236B7280' letter-spacing='2'%3EIMAGE UNAVAILABLE%3C/text%3E%3C/svg%3E";
       const LOGO_FALLBACK_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000000'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-size='22' font-weight='900' fill='%23FFFFFF'%3EE%3C/text%3E%3C/svg%3E";
 
-      // ตรวจสอบคลาสสีข้อความที่ปลอดภัยสำหรับ card.iconColor (ป้องกัน XSS ผ่าน class attribute)
+      // ตรวจสอบคลาสสีข้อความที่ปลอดภัยสำหรับ card.iconColor
       const SAFE_TEXT_COLOR_REGEX = /^text-(?:black|white|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:400|500|600|700|800|900))$/;
 
-      /**
-       * ปิดบังการมองเห็นอีเมลโดเมนสถาบันออกจากข้อความทั้งหมดก่อนแสดงผล
-       */
       function maskProtectedEmails(input) {
         if (typeof input !== 'string') return '';
         return input
@@ -431,32 +437,12 @@
           .replace(PROTECTED_EMAIL_ENCODED_REGEX, '[สงวนข้อมูลติดต่อ]');
       }
 
-      /**
-       * Escape ข้อความสำหรับป้องกัน XSS (รองรับทั้ง HTML text และ attribute)
-       */
-      function escapeHtml(value) {
-        return String(value)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;')
-          .replace(/`/g, '&#96;');
-      }
-
-      /**
-       * ทำความสะอาดข้อความจาก Supabase พร้อมกำหนดค่า Default ป้องกันคำว่า undefined
-       */
       function sanitizeText(value, defaultValue = '') {
         if (value === null || value === undefined) return defaultValue;
         const cleaned = maskProtectedEmails(String(value)).trim();
         return cleaned.length > 0 ? cleaned : defaultValue;
       }
 
-      /**
-       * ตรวจสอบ URL อนุญาตเฉพาะโปรโตคอล http: และ https: เท่านั้น (ป้องกัน javascript: / data: / mailto:)
-       * พร้อมป้องกัน URL ที่เปิดเผยอีเมลโดเมนสถาบัน (ยังคงอนุญาตลิงก์เว็บไซต์ปกติของสถาบันได้ 100%)
-       */
       function sanitizeUrl(rawUrl) {
         if (typeof rawUrl !== 'string') return null;
         const trimmed = rawUrl.trim();
@@ -467,7 +453,6 @@
           if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
             return null;
           }
-          // ตรวจสอบไม่ให้เปิดเผยอีเมลโดเมนสถาบันใน URL หรือ query string
           if (PROTECTED_EMAIL_REGEX.test(parsed.href) || PROTECTED_EMAIL_ENCODED_REGEX.test(parsed.href)) {
             PROTECTED_EMAIL_REGEX.lastIndex = 0;
             PROTECTED_EMAIL_ENCODED_REGEX.lastIndex = 0;
@@ -479,9 +464,6 @@
         }
       }
 
-      /**
-       * ตรวจสอบคลาสสี card.iconColor ให้อยู่ในรายการที่ปลอดภัยเท่านั้น
-       */
       function sanitizeIconColor(colorClass) {
         if (typeof colorClass !== 'string') return 'text-gray-700';
         const trimmed = colorClass.trim();
@@ -501,24 +483,24 @@
         if (safeUrl.includes('drive.google.com') || safeUrl.includes('docs.google.com')) {
           const fileId = extractGoogleDriveId(safeUrl);
           if (fileId) {
-            // ใช้ Googleusercontent CDN โดยตรงเพื่อให้ iOS / iPadOS Safari โหลดได้โดยไม่ติด ITP Redirect Block
             return `https://lh3.googleusercontent.com/d/${fileId}=s1200`;
           }
         }
         return safeUrl;
       }
 
-      /**
-       * จัดการภาพสำรองแบบผูกผ่าน JS Event Listener (ไม่ใช้ inline onerror และไม่ผ่าน proxy บุคคลที่สาม wsrv.nl)
-       * พร้อมป้องกัน onerror วนซ้ำและจบด้วยภาพ Placeholder เสมอ
-       */
+      // ป้องกันการผูก error listener ซ้ำซ้อนเมื่ออัปเดต src รูปภาพใหม่
       function attachImageFallback(imgElement, originalUrl, fallbackPlaceholder) {
         if (!imgElement) return;
         const placeholder = fallbackPlaceholder || IMAGE_FALLBACK_PLACEHOLDER;
+
+        if (typeof imgElement._fallbackHandler === 'function') {
+          imgElement.removeEventListener('error', imgElement._fallbackHandler);
+        }
+
         imgElement.dataset.fallbackStep = '0';
 
         const onImageError = function () {
-          // ป้องกันการวนซ้ำไม่สิ้นสุด
           if (imgElement.dataset.fallbackStep === 'done') {
             imgElement.removeEventListener('error', onImageError);
             return;
@@ -532,7 +514,6 @@
             imgElement.src = `https://lh3.googleusercontent.com/d/${fileId}`;
           } else if (fileId && step === 1) {
             imgElement.dataset.fallbackStep = '2';
-            // ใช้ Endpoint Thumbnail ของ Google โดยตรงแทน Proxy บุคคลที่สามเพื่อความเป็นส่วนตัว
             imgElement.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`;
           } else {
             imgElement.dataset.fallbackStep = 'done';
@@ -541,12 +522,10 @@
           }
         };
 
+        imgElement._fallbackHandler = onImageError;
         imgElement.addEventListener('error', onImageError);
       }
 
-      /**
-       * สร้างไอคอนเครื่องหมายถูกในวงกลมด้วย DOM API อย่างปลอดภัย
-       */
       function createAutoIconSvgElement() {
         const svgNS = 'http://www.w3.org/2000/svg';
         const svg = document.createElementNS(svgNS, 'svg');
@@ -566,9 +545,6 @@
         return svg;
       }
 
-      /**
-       * สร้าง Element ลิงก์เมนูที่ปลอดภัย (ตรวจ URL + rel="noopener noreferrer" + ป้องกัน XSS)
-       */
       function createSafeMenuLink(item, extraClass) {
         const label = sanitizeText(item && item.label, 'ลิงก์ภายนอก');
         const safeHref = sanitizeUrl(item && item.url);
@@ -592,9 +568,6 @@
         return linkEl;
       }
 
-      /**
-       * ปรับสัดส่วน viewBox ของหัวข้อ Hero SVG อัตโนมัติเพื่อให้ข้อความที่ยาวกว่า TEXTBOOK ไม่ล้นหรือบิดเบี้ยว
-       */
       function fitHeroSvgTitle() {
         const svgEl = document.getElementById('hero-title-svg');
         const textEl = document.getElementById('hero-big-text-svg');
@@ -612,20 +585,13 @@
         }
       }
 
-      /**
-       * สลับสถานะการแสดงผล Loading / Error / Content
-       */
       function setViewState(state, errorMessage) {
         const loadingEl = document.getElementById('loading-state');
         const errorEl = document.getElementById('error-state');
         const errorMsgEl = document.getElementById('error-state-message');
         const publicPageEl = document.getElementById('public-page');
 
-        if (state === 'loading') {
-          loadingEl.classList.remove('hidden');
-          errorEl.classList.add('hidden');
-          publicPageEl.classList.add('hidden');
-        } else if (state === 'error') {
+        if (state === 'error') {
           loadingEl.classList.add('hidden');
           publicPageEl.classList.add('hidden');
           errorEl.classList.remove('hidden');
@@ -639,9 +605,6 @@
         }
       }
 
-      /**
-       * ตั้งค่าปุ่มเปิด-ปิดเมนูแฮมเบอร์เกอร์สำหรับ iPad และมือถือ
-       */
       function setupMobileMenuToggle() {
         const toggleBtn = document.getElementById('mobile-menu-toggle');
         const menuPanel = document.getElementById('mobile-menu-panel');
@@ -661,30 +624,262 @@
         });
       }
 
-      /**
-       * ตรวจสอบและสร้าง Supabase Client อย่างปลอดภัย
-       */
+      function readCachedContent() {
+        try {
+          const raw = window.localStorage.getItem(CACHE_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            return { content: parsed, signature: raw };
+          }
+        } catch (err) {
+          // ข้ามการใช้แคชหากเบราว์เซอร์จำกัด localStorage หรือข้อมูลไม่สมบูรณ์
+        }
+        return null;
+      }
+
+      function writeCachedContent(contentObj, serialized) {
+        try {
+          const payload = typeof serialized === 'string' ? serialized : JSON.stringify(contentObj);
+          window.localStorage.setItem(CACHE_STORAGE_KEY, payload);
+        } catch (err) {
+          // ข้ามการบันทึกแคชหากพื้นที่เต็มหรืออยู่ในโหมดไม่ระบุตัวตน
+        }
+      }
+
+      // แสดงผลเนื้อหาหน้าเว็บไซต์ทั้งหมดจากอ็อบเจกต์ content (คงโครงสร้างและคลาสเดิม 100%)
+      function renderSiteContent(c, serializedSignature) {
+        if (!c || typeof c !== 'object') return;
+
+        const signature = typeof serializedSignature === 'string' ? serializedSignature : JSON.stringify(c);
+        if (hasRenderedContent && signature === lastRenderedSignature) {
+          setViewState('ready');
+          return;
+        }
+
+        // 1. Header & Nav
+        const navLogoImg = document.getElementById('nav-logo-img');
+        const logoText = sanitizeText(c.logoText, 'School of Engineering');
+        document.getElementById('nav-logo-text').textContent = logoText;
+        navLogoImg.alt = `โลโก้ ${logoText}`;
+
+        if (c.logoUrl) {
+          const parsedLogoUrl = parseGoogleDriveUrl(c.logoUrl);
+          if (parsedLogoUrl) {
+            attachImageFallback(navLogoImg, c.logoUrl, LOGO_FALLBACK_PLACEHOLDER);
+            navLogoImg.src = parsedLogoUrl;
+          }
+        }
+
+        const navItems = Array.isArray(c.navMenuItems) ? c.navMenuItems : [];
+        const navDesktopContainer = document.getElementById('nav-dynamic-links');
+        const navMobileContainer = document.getElementById('mobile-nav-links');
+        const mobileToggleBtn = document.getElementById('mobile-menu-toggle');
+
+        navDesktopContainer.textContent = '';
+        navMobileContainer.textContent = '';
+
+        navItems.forEach(function (item) {
+          navDesktopContainer.appendChild(
+            createSafeMenuLink(item, 'flex items-center gap-1.5 hover:text-black transition')
+          );
+          navMobileContainer.appendChild(
+            createSafeMenuLink(item, 'flex items-center gap-2 py-2 px-3 rounded-xl hover:bg-gray-100 hover:text-black transition')
+          );
+        });
+
+        if (mobileToggleBtn) {
+          if (navItems.length > 0) {
+            mobileToggleBtn.classList.remove('hidden');
+          } else {
+            mobileToggleBtn.classList.add('hidden');
+          }
+        }
+
+        // 2. Hero Section
+        const heroTitleText = sanitizeText(c.heroBigTitle, 'TEXTBOOK');
+        const heroSvgTextEl = document.getElementById('hero-big-text-svg');
+        const heroSvgEl = document.getElementById('hero-title-svg');
+        const heroSrHeading = document.getElementById('hero-heading-sr');
+
+        heroSvgTextEl.textContent = heroTitleText;
+        if (heroSvgEl) heroSvgEl.setAttribute('aria-label', heroTitleText);
+        if (heroSrHeading) heroSrHeading.textContent = heroTitleText;
+
+        document.getElementById('hero-subtext').textContent = sanitizeText(c.heroSubtext, '');
+        document.getElementById('hero-bottom-title').textContent = sanitizeText(c.heroBottomTitle, '');
+        document.getElementById('hero-desc-left').textContent = sanitizeText(c.heroDescLeft, '');
+
+        const heroImg = document.getElementById('hero-img');
+        heroImg.alt = sanitizeText(c.heroBottomTitle || heroTitleText, 'ภาพหลักแพลตฟอร์มตำรา');
+        if (c.heroImgUrl) {
+          const parsedHeroImg = parseGoogleDriveUrl(c.heroImgUrl);
+          if (parsedHeroImg) {
+            attachImageFallback(heroImg, c.heroImgUrl, IMAGE_FALLBACK_PLACEHOLDER);
+            heroImg.src = parsedHeroImg;
+          } else {
+            heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
+          }
+        } else {
+          heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
+        }
+
+        // 3. About Section
+        document.getElementById('about-title').textContent = sanitizeText(c.aboutTitle, '');
+        document.getElementById('about-subtitle').textContent = sanitizeText(c.aboutSubtitle, '');
+        document.getElementById('about-text-1').textContent = sanitizeText(c.aboutText1, '');
+        document.getElementById('about-text-2').textContent = sanitizeText(c.aboutText2, '');
+
+        // 4. Cards Section
+        document.getElementById('system-title').textContent = sanitizeText(c.systemTitle, '');
+        document.getElementById('system-subtitle').textContent = sanitizeText(c.systemSubtitle, '');
+
+        const cardsContainer = document.getElementById('cards-container');
+        cardsContainer.textContent = '';
+
+        const systemCards = Array.isArray(c.systemCards) ? c.systemCards : [];
+        systemCards.forEach(function (card) {
+          const safeTitle = sanitizeText(card && card.title, 'ระบบบริการ');
+          const safeDesc = sanitizeText(card && card.desc, '');
+          const safeIconText = sanitizeText(card && card.iconText, 'SYSTEM');
+          const safeIconColor = sanitizeIconColor(card && card.iconColor);
+          const safeCardLink = sanitizeUrl(card && card.link);
+          const parsedImg = parseGoogleDriveUrl(card && card.imageUrl);
+
+          const cardEl = document.createElement('article');
+          cardEl.className = 'bg-white rounded-[28px] p-6 flex flex-col justify-between card-shadow border border-gray-100 group hover:-translate-y-1.5 transition duration-300';
+
+          const headerDiv = document.createElement('div');
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'text-xl font-bold tracking-tight text-black mt-1';
+          titleEl.textContent = safeTitle;
+
+          const descEl = document.createElement('p');
+          descEl.className = 'text-xs text-gray-600 mt-1.5 leading-snug line-clamp-2';
+          descEl.textContent = safeDesc;
+
+          headerDiv.appendChild(titleEl);
+          headerDiv.appendChild(descEl);
+
+          const mediaWrapper = document.createElement('div');
+          mediaWrapper.className = 'my-4 flex justify-center items-center h-48 md:h-52 bg-[#F9F9F9] overflow-hidden border border-gray-100 relative';
+
+          if (parsedImg) {
+            const imgEl = document.createElement('img');
+            imgEl.alt = safeTitle;
+            imgEl.referrerPolicy = 'no-referrer';
+            imgEl.loading = 'lazy';
+            imgEl.className = 'w-full h-full object-cover group-hover:scale-105 transition duration-500';
+            attachImageFallback(imgEl, card.imageUrl, IMAGE_FALLBACK_PLACEHOLDER);
+            imgEl.src = parsedImg;
+            mediaWrapper.appendChild(imgEl);
+          } else {
+            const iconSpan = document.createElement('span');
+            iconSpan.className = `text-xl md:text-2xl font-black tracking-widest ${safeIconColor}`;
+            iconSpan.textContent = safeIconText;
+            mediaWrapper.appendChild(iconSpan);
+          }
+
+          const actionLink = document.createElement('a');
+          actionLink.className = 'w-full py-2.5 bg-black text-white rounded-full text-xs font-bold tracking-widest uppercase text-center hover:bg-gray-800 transition focus-visible:outline-none focus-visible:ring-2';
+          actionLink.textContent = 'EXPLORE →';
+
+          if (safeCardLink) {
+            actionLink.href = safeCardLink;
+            actionLink.target = '_blank';
+            actionLink.rel = 'noopener noreferrer';
+          } else {
+            actionLink.href = '#';
+            actionLink.setAttribute('aria-disabled', 'true');
+            actionLink.classList.add('opacity-60', 'pointer-events-none');
+          }
+
+          cardEl.appendChild(headerDiv);
+          cardEl.appendChild(mediaWrapper);
+          cardEl.appendChild(actionLink);
+          cardsContainer.appendChild(cardEl);
+        });
+
+        // 5. Footer Section
+        const footerCopyrightText = sanitizeText(c.footerCopyright, '');
+        const copyrightElem = document.getElementById('footer-copyright');
+        if (footerCopyrightText) {
+          copyrightElem.textContent = '';
+          const span1 = document.createElement('span');
+          span1.className = 'block md:inline';
+          span1.textContent = footerCopyrightText;
+
+          const span2 = document.createElement('span');
+          span2.className = 'block md:inline md:ml-1';
+          span2.textContent = 'สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง';
+
+          copyrightElem.appendChild(span1);
+          copyrightElem.appendChild(span2);
+        }
+
+        const footerLinks = Array.isArray(c.footerLinks) ? c.footerLinks : [];
+        const mainFooter = document.getElementById('main-footer');
+        const footerLinksContainer = document.getElementById('footer-links-container');
+        footerLinksContainer.textContent = '';
+
+        if (footerLinks.length === 0) {
+          mainFooter.classList.remove('xl:justify-between');
+          mainFooter.classList.add('xl:justify-center');
+          copyrightElem.classList.remove('xl:text-left', 'xl:w-auto');
+          copyrightElem.classList.add('xl:text-center', 'xl:w-full');
+          footerLinksContainer.classList.add('hidden');
+          footerLinksContainer.classList.remove('flex');
+        } else {
+          mainFooter.classList.remove('xl:justify-center');
+          mainFooter.classList.add('xl:justify-between');
+          copyrightElem.classList.remove('xl:text-center', 'xl:w-full');
+          copyrightElem.classList.add('xl:text-left', 'xl:w-auto');
+          footerLinksContainer.classList.remove('hidden');
+          footerLinksContainer.classList.add('flex');
+
+          footerLinks.forEach(function (item) {
+            footerLinksContainer.appendChild(
+              createSafeMenuLink(item, 'flex items-center gap-1.5 hover:text-black transition')
+            );
+          });
+        }
+
+        hasRenderedContent = true;
+        lastRenderedSignature = signature;
+        setViewState('ready');
+
+        fitHeroSvgTitle();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(fitHeroSvgTitle).catch(function () {});
+        }
+      }
+
       function initSupabaseClient() {
         if (supabaseClient) return supabaseClient;
         if (typeof window.supabase === 'undefined' || typeof window.supabase.createClient !== 'function') {
           return null;
         }
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // ใช้สิทธิ์สาธารณะ (anon) แบบไม่สร้างหรือรีเฟรช session เกินจำเป็น เพื่อความรวดเร็วและถูกต้องของสิทธิ์
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        });
         return supabaseClient;
       }
 
-      /**
-       * ดึงข้อมูลจาก Supabase มาแสดงผลบนหน้าเว็บ (ป้องกันการโหลดซ้ำและตรวจสอบความปลอดภัยครบถ้วน)
-       */
       async function loadDataFromSupabase() {
         if (isFetchingData || hasLoadedData) return;
         isFetchingData = true;
-        setViewState('loading');
 
         try {
           const client = initSupabaseClient();
           if (!client) {
-            setViewState('error', 'ไม่สามารถโหลดไลบรารีเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง');
+            if (!hasRenderedContent) {
+              setViewState('error', 'ไม่สามารถโหลดไลบรารีเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง');
+            }
             return;
           }
 
@@ -697,227 +892,33 @@
 
           if (error || !data || typeof data.content !== 'object' || data.content === null) {
             console.error('Error fetching site_config:', error ? error.message : 'Empty content');
-            setViewState('error', 'ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ในขณะนี้ กรุณากดปุ่มลองใหม่อีกครั้ง');
+            if (!hasRenderedContent) {
+              setViewState('error', 'ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ในขณะนี้ กรุณากดปุ่มลองใหม่อีกครั้ง');
+            }
             return;
           }
 
           const c = data.content;
+          const freshSignature = JSON.stringify(c);
 
-          // 1. Header & Nav
-          const navLogoImg = document.getElementById('nav-logo-img');
-          const logoText = sanitizeText(c.logoText, 'School of Engineering');
-          document.getElementById('nav-logo-text').textContent = logoText;
-          navLogoImg.alt = `โลโก้ ${logoText}`;
-
-          if (c.logoUrl) {
-            const parsedLogoUrl = parseGoogleDriveUrl(c.logoUrl);
-            if (parsedLogoUrl) {
-              attachImageFallback(navLogoImg, c.logoUrl, LOGO_FALLBACK_PLACEHOLDER);
-              navLogoImg.src = parsedLogoUrl;
-            }
-          }
-
-          const navItems = Array.isArray(c.navMenuItems) ? c.navMenuItems : [];
-          const navDesktopContainer = document.getElementById('nav-dynamic-links');
-          const navMobileContainer = document.getElementById('mobile-nav-links');
-          const mobileToggleBtn = document.getElementById('mobile-menu-toggle');
-
-          navDesktopContainer.textContent = '';
-          navMobileContainer.textContent = '';
-
-          navItems.forEach(function (item) {
-            navDesktopContainer.appendChild(
-              createSafeMenuLink(item, 'flex items-center gap-1.5 hover:text-black transition')
-            );
-            navMobileContainer.appendChild(
-              createSafeMenuLink(item, 'flex items-center gap-2 py-2 px-3 rounded-xl hover:bg-gray-100 hover:text-black transition')
-            );
-          });
-
-          // แสดงปุ่มแฮมเบอร์เกอร์บน iPad/มือถือ เฉพาะเมื่อมีรายการเมนูให้กด
-          if (mobileToggleBtn) {
-            if (navItems.length > 0) {
-              mobileToggleBtn.classList.remove('hidden');
-            } else {
-              mobileToggleBtn.classList.add('hidden');
-            }
-          }
-
-          // 2. Hero Section
-          const heroTitleText = sanitizeText(c.heroBigTitle, 'TEXTBOOK');
-          const heroSvgTextEl = document.getElementById('hero-big-text-svg');
-          const heroSvgEl = document.getElementById('hero-title-svg');
-          const heroSrHeading = document.getElementById('hero-heading-sr');
-
-          heroSvgTextEl.textContent = heroTitleText;
-          if (heroSvgEl) heroSvgEl.setAttribute('aria-label', heroTitleText);
-          if (heroSrHeading) heroSrHeading.textContent = heroTitleText;
-
-          document.getElementById('hero-subtext').textContent = sanitizeText(c.heroSubtext, '');
-          document.getElementById('hero-bottom-title').textContent = sanitizeText(c.heroBottomTitle, '');
-          document.getElementById('hero-desc-left').textContent = sanitizeText(c.heroDescLeft, '');
-
-          const heroImg = document.getElementById('hero-img');
-          heroImg.alt = sanitizeText(c.heroBottomTitle || heroTitleText, 'ภาพหลักแพลตฟอร์มตำรา');
-          if (c.heroImgUrl) {
-            const parsedHeroImg = parseGoogleDriveUrl(c.heroImgUrl);
-            if (parsedHeroImg) {
-              attachImageFallback(heroImg, c.heroImgUrl, IMAGE_FALLBACK_PLACEHOLDER);
-              heroImg.src = parsedHeroImg;
-            } else {
-              heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
-            }
-          } else {
-            heroImg.src = IMAGE_FALLBACK_PLACEHOLDER;
-          }
-
-          // 3. About Section
-          document.getElementById('about-title').textContent = sanitizeText(c.aboutTitle, '');
-          document.getElementById('about-subtitle').textContent = sanitizeText(c.aboutSubtitle, '');
-          document.getElementById('about-text-1').textContent = sanitizeText(c.aboutText1, '');
-          document.getElementById('about-text-2').textContent = sanitizeText(c.aboutText2, '');
-
-          // 4. Cards Section (สร้างด้วย DOM API ป้องกัน XSS และไม่ใช้ inline onerror)
-          document.getElementById('system-title').textContent = sanitizeText(c.systemTitle, '');
-          document.getElementById('system-subtitle').textContent = sanitizeText(c.systemSubtitle, '');
-
-          const cardsContainer = document.getElementById('cards-container');
-          cardsContainer.textContent = '';
-
-          const systemCards = Array.isArray(c.systemCards) ? c.systemCards : [];
-          systemCards.forEach(function (card) {
-            const safeTitle = sanitizeText(card && card.title, 'ระบบบริการ');
-            const safeDesc = sanitizeText(card && card.desc, '');
-            const safeIconText = sanitizeText(card && card.iconText, 'SYSTEM');
-            const safeIconColor = sanitizeIconColor(card && card.iconColor);
-            const safeCardLink = sanitizeUrl(card && card.link);
-            const parsedImg = parseGoogleDriveUrl(card && card.imageUrl);
-
-            const cardEl = document.createElement('article');
-            cardEl.className = 'bg-white rounded-[28px] p-6 flex flex-col justify-between card-shadow border border-gray-100 group hover:-translate-y-1.5 transition duration-300';
-
-            // ส่วนหัวการ์ด
-            const headerDiv = document.createElement('div');
-            const titleEl = document.createElement('h3');
-            titleEl.className = 'text-xl font-bold tracking-tight text-black mt-1';
-            titleEl.textContent = safeTitle;
-
-            const descEl = document.createElement('p');
-            descEl.className = 'text-xs text-gray-600 mt-1.5 leading-snug line-clamp-2';
-            descEl.textContent = safeDesc;
-
-            headerDiv.appendChild(titleEl);
-            headerDiv.appendChild(descEl);
-
-            // ส่วนรูปภาพหรือข้อความไอคอน
-            const mediaWrapper = document.createElement('div');
-            mediaWrapper.className = 'my-4 flex justify-center items-center h-48 md:h-52 bg-[#F9F9F9] overflow-hidden border border-gray-100 relative';
-
-            if (parsedImg) {
-              const imgEl = document.createElement('img');
-              imgEl.alt = safeTitle;
-              imgEl.referrerPolicy = 'no-referrer';
-              imgEl.loading = 'lazy';
-              imgEl.className = 'w-full h-full object-cover group-hover:scale-105 transition duration-500';
-              attachImageFallback(imgEl, card.imageUrl, IMAGE_FALLBACK_PLACEHOLDER);
-              imgEl.src = parsedImg;
-              mediaWrapper.appendChild(imgEl);
-            } else {
-              const iconSpan = document.createElement('span');
-              iconSpan.className = `text-xl md:text-2xl font-black tracking-widest ${safeIconColor}`;
-              iconSpan.textContent = safeIconText;
-              mediaWrapper.appendChild(iconSpan);
-            }
-
-            // ปุ่ม EXPLORE
-            const actionLink = document.createElement('a');
-            actionLink.className = 'w-full py-2.5 bg-black text-white rounded-full text-xs font-bold tracking-widest uppercase text-center hover:bg-gray-800 transition focus-visible:outline-none focus-visible:ring-2';
-            actionLink.textContent = 'EXPLORE →';
-
-            if (safeCardLink) {
-              actionLink.href = safeCardLink;
-              actionLink.target = '_blank';
-              actionLink.rel = 'noopener noreferrer';
-            } else {
-              actionLink.href = '#';
-              actionLink.setAttribute('aria-disabled', 'true');
-              actionLink.classList.add('opacity-60', 'pointer-events-none');
-            }
-
-            cardEl.appendChild(headerDiv);
-            cardEl.appendChild(mediaWrapper);
-            cardEl.appendChild(actionLink);
-            cardsContainer.appendChild(cardEl);
-          });
-
-          // 5. Footer Section (Escape ข้อความ + ปิดบังอีเมล + แสดงลิงก์บนทุกขนาดหน้าจอ)
-          const footerCopyrightText = sanitizeText(c.footerCopyright, '');
-          const copyrightElem = document.getElementById('footer-copyright');
-          if (footerCopyrightText) {
-            copyrightElem.textContent = '';
-            const span1 = document.createElement('span');
-            span1.className = 'block md:inline';
-            span1.textContent = footerCopyrightText;
-
-            const span2 = document.createElement('span');
-            span2.className = 'block md:inline md:ml-1';
-            span2.textContent = 'สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง';
-
-            copyrightElem.appendChild(span1);
-            copyrightElem.appendChild(span2);
-          }
-
-          const footerLinks = Array.isArray(c.footerLinks) ? c.footerLinks : [];
-          const mainFooter = document.getElementById('main-footer');
-          const footerLinksContainer = document.getElementById('footer-links-container');
-          footerLinksContainer.textContent = '';
-
-          // ตรวจสอบและปรับให้จัดกลางอัตโนมัติหากไม่มีเมนู Footer ใน PC (คงพฤติกรรมเดิม 100%)
-          if (footerLinks.length === 0) {
-            mainFooter.classList.remove('xl:justify-between');
-            mainFooter.classList.add('xl:justify-center');
-            copyrightElem.classList.remove('xl:text-left', 'xl:w-auto');
-            copyrightElem.classList.add('xl:text-center', 'xl:w-full');
-            footerLinksContainer.classList.add('hidden');
-            footerLinksContainer.classList.remove('flex');
-          } else {
-            mainFooter.classList.remove('xl:justify-center');
-            mainFooter.classList.add('xl:justify-between');
-            copyrightElem.classList.remove('xl:text-center', 'xl:w-full');
-            copyrightElem.classList.add('xl:text-left', 'xl:w-auto');
-            footerLinksContainer.classList.remove('hidden');
-            footerLinksContainer.classList.add('flex');
-
-            footerLinks.forEach(function (item) {
-              footerLinksContainer.appendChild(
-                createSafeMenuLink(item, 'flex items-center gap-1.5 hover:text-black transition')
-              );
-            });
-          }
-
+          writeCachedContent(c, freshSignature);
+          renderSiteContent(c, freshSignature);
           hasLoadedData = true;
-          setViewState('ready');
-
-          // ปรับสัดส่วนหัวข้อ SVG หลังแสดงผลและหลังฟอนต์โหลดเสร็จ
-          fitHeroSvgTitle();
-          if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(fitHeroSvgTitle).catch(function () {});
-          }
         } catch (err) {
           console.error('Unexpected error loading data:', err && err.message ? err.message : 'Unknown error');
-          setViewState('error', 'เกิดข้อผิดพลาดที่ไม่คาดคิดระหว่างโหลดข้อมูล กรุณากดลองใหม่อีกครั้ง');
+          if (!hasRenderedContent) {
+            setViewState('error', 'เกิดข้อผิดพลาดที่ไม่คาดคิดระหว่างโหลดข้อมูล กรุณากดลองใหม่อีกครั้ง');
+          }
         } finally {
           isFetchingData = false;
         }
       }
 
-      // ผูกภาพสำรองให้ไฟล์โลโก้เริ่มต้น (logo-A.png) เพื่อป้องกันภาพแตกหากไม่มีไฟล์ในตำแหน่งดังกล่าว
       const initialLogoImg = document.getElementById('nav-logo-img');
       if (initialLogoImg) {
         attachImageFallback(initialLogoImg, 'logo-A.png', LOGO_FALLBACK_PLACEHOLDER);
       }
 
-      // ตั้งค่าปุ่มเมนูมือถือและปุ่มลองใหม่เมื่อโหลดข้อมูลไม่สำเร็จ
       setupMobileMenuToggle();
       const retryBtn = document.getElementById('retry-load-btn');
       if (retryBtn) {
@@ -926,8 +927,20 @@
         });
       }
 
-      // เรียกโหลดข้อมูลจาก Supabase เพียงครั้งเดียวเมื่อเปิดหน้าเว็บ
-      loadDataFromSupabase();
+      // หากมีข้อมูลแคชล่าสุดในเครื่อง ให้แสดงเนื้อหาเต็มทันทีตั้งแต่เฟรมแรกโดยไม่รอสคริปต์ภายนอก
+      const cached = readCachedContent();
+      if (cached) {
+        renderSiteContent(cached.content, cached.signature);
+      } else {
+        fitHeroSvgTitle();
+      }
+
+      // ดึงข้อมูลล่าสุดจาก Supabase แบบพื้นหลังเพียงครั้งเดียวหลังสคริปต์แบบ defer พร้อมทำงาน
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadDataFromSupabase, { once: true });
+      } else {
+        loadDataFromSupabase();
+      }
     })();
   </script>
 </body>
